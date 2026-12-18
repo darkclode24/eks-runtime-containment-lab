@@ -1,0 +1,49 @@
+{
+  "data_origin": "synthetic",
+  "scenarios": {
+    "scenario3_source_vpce_replay": {
+      "cloudtrail_lag_ms": 330000,
+      "iam_revocation_time": null,
+      "iam_time_to_first_403_ms": 0,
+      "sibling_pod_non_impact": {
+        "proven": false
+      },
+      "t0_ebpf_detection": null,
+      "t1_first_malicious_aws_api": "2026-12-28T03:20:00.000Z",
+      "t2_cloudtrail_visibility": "2026-12-28T03:25:30.000Z"
+    },
+    "scenario4_in_process_rce_bypass": {
+      "cloudtrail_lag_ms": 480000,
+      "iam_revocation_time": "2026-12-28T03:30:01.000Z",
+      "iam_time_to_first_403_ms": 17500,
+      "sibling_pod_non_impact": {
+        "proven": false
+      },
+      "t0_ebpf_detection": null,
+      "t1_first_malicious_aws_api": "2026-12-28T03:30:00.200Z",
+      "t2_cloudtrail_visibility": "2026-12-28T03:38:00.200Z"
+    },
+    "tier1_container_escape": {
+      "cloudtrail_lag_ms": null,
+      "iam_revocation_time": null,
+      "iam_time_to_first_403_ms": null,
+      "sibling_pod_non_impact": {
+        "proven": false
+      },
+      "t0_ebpf_detection": "2026-12-28T03:00:00.100Z",
+      "t1_first_malicious_aws_api": null,
+      "t2_cloudtrail_visibility": null
+    },
+    "tier2_credential_pivot": {
+      "cloudtrail_lag_ms": 360000,
+      "iam_revocation_time": "2026-12-28T03:10:01.200Z",
+      "iam_time_to_first_403_ms": 8500,
+      "sibling_pod_non_impact": {
+        "proven": true
+      },
+      "t0_ebpf_detection": "2026-12-28T03:10:00.000Z",
+      "t1_first_malicious_aws_api": "2026-12-28T03:10:00.400Z",
+      "t2_cloudtrail_visibility": "2026-12-28T03:16:00.400Z"
+    }
+  }
+}

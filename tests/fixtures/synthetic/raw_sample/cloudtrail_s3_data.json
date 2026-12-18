@@ -1,0 +1,38 @@
+{
+  "data_origin": "synthetic",
+  "Records": [
+    {
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-28T04:07:00.500Z",
+      "data_origin": "synthetic",
+      "eventID": "ct-raw-001",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-28T04:00:00.500Z",
+      "errorCode": "AccessDenied",
+      "errorMessage": "Access Denied by bucket policy condition aws:SourceVpce",
+      "requestParameters": {
+        "bucketName": "lab-bait-bucket-raw",
+        "key": "bait/secret.csv"
+      },
+      "scenario": "scenario3_source_vpce_replay",
+      "sourceIPAddress": "18.141.22.10",
+      "userIdentity": {
+        "accessKeyId": "ASIA000000000000TEST",
+        "accountId": "123456789012",
+        "arn": "arn:aws:sts::123456789012:assumed-role/lab-victim-app/raw-session-xyz",
+        "principalId": "AROAEXAMPLE123:raw-session-xyz",
+        "sessionContext": {
+          "attributes": {
+            "kubernetes-pod-uid": "a1b2c3d4-e5f6-4a7b-8c9d-1234567890ab"
+          },
+          "sessionIssuer": {
+            "arn": "arn:aws:iam::123456789012:role/lab-victim-app"
+          }
+        }
+      },
+      "vpcEndpointId": "vpce-0123456789abcdef0",
+      "vpce_mismatch": true
+    }
+  ]
+}

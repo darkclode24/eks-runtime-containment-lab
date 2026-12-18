@@ -1,0 +1,64 @@
+{
+  "data_origin": "synthetic",
+  "Records": [
+    {
+      "cloudtrail_visible_time": "2026-12-28T03:16:12.000Z",
+      "data_origin": "synthetic",
+      "eventID": "ct-s3-t2-sib-001",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-28T03:10:12.000Z",
+      "http_status": 200,
+      "requestParameters": {
+        "bucketName": "lab-bait-bucket-synthetic",
+        "key": "canary/healthcheck.txt"
+      },
+      "role_kind": "sibling",
+      "scenario": "tier2_credential_pivot",
+      "sourceIPAddress": "10.20.1.16",
+      "userIdentity": {
+        "arn": "arn:aws:sts::acct-0000aaaa1111:assumed-role/lab-victim-app/sess-2222cccc2222",
+        "sessionContext": {
+          "attributes": {
+            "kubernetes-pod-uid": "pod-2222cccc2222"
+          },
+          "sessionIssuer": {
+            "arn": "arn:aws:iam::acct-0000aaaa1111:role/lab-victim-app"
+          }
+        }
+      },
+      "vpcEndpointId": "vpce-1234abcd5678"
+    },
+    {
+      "cloudtrail_visible_time": "2026-12-28T03:25:30.000Z",
+      "data_origin": "synthetic",
+      "errorCode": "AccessDenied",
+      "errorMessage": "Access Denied by bucket policy condition aws:SourceVpce",
+      "eventID": "ct-s3-s3-001",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-28T03:20:00.000Z",
+      "http_status": 403,
+      "requestParameters": {
+        "bucketName": "lab-bait-bucket-synthetic",
+        "key": "bait/customer-export.csv"
+      },
+      "role_kind": "compromised",
+      "scenario": "scenario3_source_vpce_replay",
+      "sourceIPAddress": "REDACTED_PUBLIC_IP",
+      "userIdentity": {
+        "arn": "arn:aws:sts::acct-0000aaaa1111:assumed-role/lab-victim-app/sess-3333dddd3333",
+        "sessionContext": {
+          "attributes": {
+            "kubernetes-pod-uid": "pod-3333dddd3333"
+          },
+          "sessionIssuer": {
+            "arn": "arn:aws:iam::acct-0000aaaa1111:role/lab-victim-app"
+          }
+        }
+      },
+      "vpcEndpointId": "vpce-0000outside1",
+      "vpce_mismatch": true
+    }
+  ]
+}

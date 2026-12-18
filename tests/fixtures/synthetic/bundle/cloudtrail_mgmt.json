@@ -1,0 +1,139 @@
+{
+  "data_origin": "synthetic",
+  "Records": [
+    {
+      "cloudtrail_visible_time": "2026-12-28T03:16:00.400Z",
+      "data_origin": "synthetic",
+      "eventID": "ct-mgmt-t2-001",
+      "eventName": "GetCallerIdentity",
+      "eventSource": "sts.amazonaws.com",
+      "eventTime": "2026-12-28T03:10:00.400Z",
+      "http_status": 200,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sourceIPAddress": "10.20.1.15",
+      "userIdentity": {
+        "arn": "arn:aws:sts::acct-0000aaaa1111:assumed-role/lab-victim-app/sess-2222bbbb2222",
+        "sessionContext": {
+          "attributes": {
+            "kubernetes-pod-uid": "pod-2222bbbb2222"
+          },
+          "sessionIssuer": {
+            "arn": "arn:aws:iam::acct-0000aaaa1111:role/lab-victim-app"
+          }
+        }
+      }
+    },
+    {
+      "cloudtrail_visible_time": "2026-12-28T03:16:01.200Z",
+      "data_origin": "synthetic",
+      "eventID": "ct-mgmt-t2-002",
+      "eventName": "PutRolePolicy",
+      "eventSource": "iam.amazonaws.com",
+      "eventTime": "2026-12-28T03:10:01.200Z",
+      "http_status": 200,
+      "requestParameters": {
+        "policyDocument": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"DenyPodTier2\",\"Effect\":\"Deny\",\"Action\":\"*\",\"Resource\":\"*\",\"Condition\":{\"StringEquals\":{\"aws:PrincipalTag/kubernetes-pod-uid\":\"pod-2222bbbb2222\"}}}]}",
+        "policyName": "lab-runtime-pod-uid-deny",
+        "roleName": "lab-victim-app"
+      },
+      "scenario": "tier2_credential_pivot",
+      "sourceIPAddress": "10.20.1.250",
+      "userIdentity": {
+        "arn": "arn:aws:sts::acct-0000aaaa1111:assumed-role/lab-lambda-revoker/sess-revoker0001"
+      }
+    },
+    {
+      "cloudtrail_visible_time": "2026-12-28T03:16:09.700Z",
+      "data_origin": "synthetic",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User is not authorized to perform: kms:Decrypt with an explicit deny in an identity-based policy",
+      "eventID": "ct-mgmt-t2-003",
+      "eventName": "Decrypt",
+      "eventSource": "kms.amazonaws.com",
+      "eventTime": "2026-12-28T03:10:09.700Z",
+      "http_status": 403,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sourceIPAddress": "10.20.1.15",
+      "userIdentity": {
+        "arn": "arn:aws:sts::acct-0000aaaa1111:assumed-role/lab-victim-app/sess-2222bbbb2222",
+        "sessionContext": {
+          "attributes": {
+            "kubernetes-pod-uid": "pod-2222bbbb2222"
+          },
+          "sessionIssuer": {
+            "arn": "arn:aws:iam::acct-0000aaaa1111:role/lab-victim-app"
+          }
+        }
+      }
+    },
+    {
+      "cloudtrail_visible_time": "2026-12-28T03:38:00.200Z",
+      "data_origin": "synthetic",
+      "eventID": "ct-mgmt-s4-001",
+      "eventName": "GetSecretValue",
+      "eventSource": "secretsmanager.amazonaws.com",
+      "eventTime": "2026-12-28T03:30:00.200Z",
+      "http_status": 200,
+      "role_kind": "compromised",
+      "scenario": "scenario4_in_process_rce_bypass",
+      "sourceIPAddress": "10.20.1.18",
+      "userIdentity": {
+        "arn": "arn:aws:sts::acct-0000aaaa1111:assumed-role/lab-victim-app/sess-4444eeee4444",
+        "sessionContext": {
+          "attributes": {
+            "kubernetes-pod-uid": "pod-4444eeee4444"
+          },
+          "sessionIssuer": {
+            "arn": "arn:aws:iam::acct-0000aaaa1111:role/lab-victim-app"
+          }
+        }
+      }
+    },
+    {
+      "cloudtrail_visible_time": "2026-12-28T03:38:01.000Z",
+      "data_origin": "synthetic",
+      "eventID": "ct-mgmt-s4-002",
+      "eventName": "PutRolePolicy",
+      "eventSource": "iam.amazonaws.com",
+      "eventTime": "2026-12-28T03:30:01.000Z",
+      "http_status": 200,
+      "requestParameters": {
+        "policyDocument": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"DenyPodScen4\",\"Effect\":\"Deny\",\"Action\":\"*\",\"Resource\":\"*\",\"Condition\":{\"StringEquals\":{\"aws:PrincipalTag/kubernetes-pod-uid\":\"pod-4444eeee4444\"}}}]}",
+        "policyName": "lab-runtime-pod-uid-deny",
+        "roleName": "lab-victim-app"
+      },
+      "scenario": "scenario4_in_process_rce_bypass",
+      "sourceIPAddress": "10.20.1.250",
+      "userIdentity": {
+        "arn": "arn:aws:sts::acct-0000aaaa1111:assumed-role/lab-lambda-revoker/sess-revoker0002"
+      }
+    },
+    {
+      "cloudtrail_visible_time": "2026-12-28T03:38:18.500Z",
+      "data_origin": "synthetic",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User is not authorized to perform: secretsmanager:GetSecretValue with an explicit deny",
+      "eventID": "ct-mgmt-s4-003",
+      "eventName": "GetSecretValue",
+      "eventSource": "secretsmanager.amazonaws.com",
+      "eventTime": "2026-12-28T03:30:18.500Z",
+      "http_status": 403,
+      "role_kind": "compromised",
+      "scenario": "scenario4_in_process_rce_bypass",
+      "sourceIPAddress": "10.20.1.18",
+      "userIdentity": {
+        "arn": "arn:aws:sts::acct-0000aaaa1111:assumed-role/lab-victim-app/sess-4444eeee4444",
+        "sessionContext": {
+          "attributes": {
+            "kubernetes-pod-uid": "pod-4444eeee4444"
+          },
+          "sessionIssuer": {
+            "arn": "arn:aws:iam::acct-0000aaaa1111:role/lab-victim-app"
+          }
+        }
+      }
+    }
+  ]
+}

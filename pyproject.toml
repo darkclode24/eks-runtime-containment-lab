@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eks-runtime-containment-lab"
+version = "0.1.0"
+description = "Pure-Python offline correlation, chain-of-custody scrubbing, and benchmark engine for the EKS Runtime Containment and Cross-Layer IAM Defense Lab."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+lab-engine = "lab_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-ra"

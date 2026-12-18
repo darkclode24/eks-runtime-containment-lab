@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Terraform state, caches, and local variable files
+**/.terraform/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+*.tfvars
+!*.tfvars.example
+*.zip
+
+# Raw un-scrubbed telemetry and local captures (NEVER commit)
+raw-evidence/
+raw_evidence/
+captures/
+*.raw.jsonl
+*.unscrubbed.*
+cloudtrail-raw/
+tetragon-raw/
+
+# Credentials, secrets, and local config
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials
+aws-credentials*
+kubeconfig*
+*.kubeconfig
+secrets/
+*.secret*
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

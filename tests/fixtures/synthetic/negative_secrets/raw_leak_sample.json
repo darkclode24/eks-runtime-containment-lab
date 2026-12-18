@@ -1,0 +1,20 @@
+{
+  "data_origin": "synthetic",
+  "note": "Intentional fake secret patterns for fail-closed negative tests only.",
+  "account_id": "123456789012",
+  "role_arn": "arn:aws:iam::123456789012:role/lab-victim-app",
+  "access_key_akia": "AKIA000000000000TEST",
+  "access_key_asia": "ASIA000000000000TEST",
+  "secretAccessKey": "synthetic-fake-secret-access-key-not-real",
+  "sessionToken": "synthetic-fake-session-token-not-real",
+  "jwt": "eyJhbGciOiJub25lIn0.eyJzdWIiOiJzeW50aGV0aWMtdGVzdCIsInBvZCI6InN5bnRoZXRpYyJ9.sig0",
+  "source_ips_public": [
+    "18.141.22.10",
+    "52.95.110.1",
+    "8.8.8.8"
+  ],
+  "source_ips_private": [
+    "10.20.1.15",
+    "169.254.170.23"
+  ]
+}
