@@ -1,0 +1,87 @@
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicyNamespaced
+metadata:
+  name: tier1-container-escape
+  namespace: victim-app
+  labels:
+    app.kubernetes.io/part-of: eks-runtime-containment-lab
+    lab.eks/tier: tier1
+spec:
+  # Synchronous BPF LSM enforcement on EKS AL2023_x86_64_STANDARD.
+  # Namespace-scoped strictly to victim-app so selector mistakes cannot hit kube-system.
+  # Override (-1 = -EPERM) runs before kernel state mutates, paired with Sigkill.
+  # NOTE: Killing PID 1 yields container exit code 137; watcher emits a Warning Event
+  # clarifying exit code 137 is Tetragon BPF LSM enforcement, not OOMKill.
+  lsmhooks:
+    - hook: sb_mount
+      selectors:
+        - matchBinaries:
+            - operator: NotIn
+              values:
+                - /usr/sbin/runc
+                - /usr/bin/runc
+                - /usr/bin/containerd-shim-runc-v2
+          matchActions:
+            - action: Override
+              argError: -1
+            - action: Sigkill
+    - hook: ptrace_access_check
+      selectors:
+        - matchBinaries:
+            - operator: NotIn
+              values:
+                - /usr/sbin/runc
+                - /usr/bin/runc
+                - /usr/bin/containerd-shim-runc-v2
+          matchActions:
+            - action: Override
+              argError: -1
+            - action: Sigkill
+    - hook: kernel_module_request
+      selectors:
+        - matchBinaries:
+            - operator: NotIn
+              values:
+                - /usr/sbin/runc
+                - /usr/bin/runc
+                - /usr/bin/containerd-shim-runc-v2
+          matchActions:
+            - action: Override
+              argError: -1
+            - action: Sigkill
+    - hook: file_open
+      args:
+        - index: 0
+          type: file
+      selectors:
+        - matchArgs:
+            - index: 0
+              operator: Prefix
+              values:
+                - /etc/shadow
+                - /proc/1/root
+                - /host/
+                - /var/run/docker.sock
+                - /run/containerd/containerd.sock
+          matchActions:
+            - action: Override
+              argError: -1
+            - action: Sigkill
+    - hook: mmap_file
+      args:
+        - index: 0
+          type: file
+      selectors:
+        - matchArgs:
+            - index: 0
+              operator: Prefix
+              values:
+                - /etc/shadow
+                - /proc/1/root
+                - /host/
+                - /var/run/docker.sock
+                - /run/containerd/containerd.sock
+          matchActions:
+            - action: Override
+              argError: -1
+            - action: Sigkill

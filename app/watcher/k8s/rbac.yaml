@@ -1,0 +1,42 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: containment-watcher
+  namespace: victim-app
+  labels:
+    app.kubernetes.io/name: containment-watcher
+    app.kubernetes.io/part-of: eks-runtime-containment-lab
+  # EKS Pod Identity only (lambda:InvokeFunction on one revoker ARN). No IRSA annotation.
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: containment-watcher
+  namespace: victim-app
+  labels:
+    app.kubernetes.io/name: containment-watcher
+    app.kubernetes.io/part-of: eks-runtime-containment-lab
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "delete"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: containment-watcher
+  namespace: victim-app
+  labels:
+    app.kubernetes.io/name: containment-watcher
+    app.kubernetes.io/part-of: eks-runtime-containment-lab
+subjects:
+  - kind: ServiceAccount
+    name: containment-watcher
+    namespace: victim-app
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: containment-watcher

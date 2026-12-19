@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: containment-watcher
+  namespace: victim-app
+  labels:
+    app.kubernetes.io/name: containment-watcher
+    app.kubernetes.io/part-of: eks-runtime-containment-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: containment-watcher
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: containment-watcher
+        app.kubernetes.io/part-of: eks-runtime-containment-lab
+    spec:
+      serviceAccountName: containment-watcher
+      containers:
+        - name: watcher
+          image: REPLACE_WITH_ECR_REGISTRY/lab-containment-watcher:latest
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            privileged: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: WATCH_NAMESPACE
+              value: "victim-app"
+            - name: REVOKER_LAMBDA_ARN
+              value: "REPLACE_WITH_REVOKER_LAMBDA_ARN"
+            - name: TARGET_ROLE_NAME
+              value: "lab-victim-app"
+            - name: DRY_RUN
+              value: "false"
+            - name: TETRAGON_LOG_PATH
+              value: "/var/run/cilium/tetragon/tetragon.log"
+            - name: AWS_REGION
+              value: "ap-southeast-3"
+          resources:
+            requests:
+              cpu: 25m
+              memory: 48Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: tetragon-logs
+              mountPath: /var/run/cilium/tetragon
+              readOnly: true
+      volumes:
+        - name: tetragon-logs
+          hostPath:
+            path: /var/run/cilium/tetragon
+            type: DirectoryOrCreate

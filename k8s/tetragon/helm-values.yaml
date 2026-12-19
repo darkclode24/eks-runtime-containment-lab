@@ -1,0 +1,25 @@
+# Tetragon Helm values for EKS AL2023_x86_64_STANDARD with BPF LSM enabled
+# (verified against cilium/tetragon chart 1.8.0).
+# Lean containment path:
+# - enablePolicyFilter: true is required for TracingPolicyNamespaced scoping.
+# - JSON file export only (/var/run/cilium/tetragon/tetragon.log).
+# - No external log aggregation sidecar, no raw syscall streaming, and no
+#   privileged host forensic scraper DaemonSet.
+
+exportDirectory: /var/run/cilium/tetragon
+
+tetragon:
+  enablePolicyFilter: true
+  enableProcessCred: true
+  enableProcessNs: true
+  exportFilename: tetragon.log
+  exportFileMaxSizeMB: 50
+  exportFileMaxBackups: 5
+  exportFileCompress: true
+  exportAllowList: |-
+    {"event_set":["PROCESS_LSM","PROCESS_KPROBE","PROCESS_EXEC"],"namespace":["victim-app"]}
+  exportDenyList: |-
+    {"namespace":["kube-system","kube-public","kube-node-lease"]}
+
+export:
+  mode: ""
