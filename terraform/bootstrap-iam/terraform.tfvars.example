@@ -1,0 +1,9 @@
+aws_region                 = "ap-southeast-3"
+deployer_user_name          = "lab-eks-deployer"
+deployer_role_name          = "lab-eks-deployer-role"
+protected_instance_name     = "cowrie-sensor-01"
+protected_instance_ids      = ["i-REPLACE_WITH_COWRIE_INSTANCE_ID"]
+protected_vpc_ids           = ["vpc-REPLACE_WITH_10_10_VPC_ID", "vpc-REPLACE_WITH_DEFAULT_172_31_VPC_ID"]
+protected_vpc_cidrs         = ["10.10.0.0/16", "172.31.0.0/16"]
+lab_cluster_name            = "eks-runtime-containment-lab"
+require_mfa_for_assume_role = false

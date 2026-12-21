@@ -1,0 +1,10 @@
+aws_region                        = "ap-southeast-3"
+name_prefix                        = "lab"
+vpc_cidr                           = "10.20.0.0/16"
+azs                                = ["ap-southeast-3a", "ap-southeast-3b"]
+public_subnets                     = ["10.20.1.0/24", "10.20.2.0/24"]
+enable_bait_source_vpce_policy     = true
+s3_force_destroy                   = true
+revoker_dry_run                    = false
+revoker_max_revocations_per_minute = 5
+revoker_max_denied_uids            = 20
