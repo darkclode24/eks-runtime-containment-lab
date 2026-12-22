@@ -1,0 +1,28 @@
+name: Offline verification
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python -m pip install --upgrade pip pytest pyyaml
+      - name: Run unit tests and offline evidence verification
+        shell: powershell
+        run: |
+          $env:PYTHONPATH = "src"
+          pytest -v
+          python -m lab_engine verify tests/fixtures/synthetic/bundle
+          python -m lab_engine benchmark tests/fixtures/synthetic/bundle --verify tests/fixtures/synthetic/bundle/expected-benchmarks.json
+          python -m lab_engine verify evidence/live-run-01
+          python -m lab_engine benchmark evidence/live-run-01 --verify evidence/live-run-01/expected-benchmarks.json
+          python -m lab_engine --walkthrough --non-interactive
