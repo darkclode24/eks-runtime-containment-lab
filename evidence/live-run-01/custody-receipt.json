@@ -1,0 +1,29 @@
+{
+  "cloudtrail_validation": {
+    "digest_files_total": 1,
+    "digest_files_valid": 1,
+    "errors": [],
+    "invalid_count": 0,
+    "log_files_total": 16,
+    "log_files_valid": 16,
+    "missing_count": 0,
+    "valid": true
+  },
+  "data_origin": "live_aws",
+  "post_scrub_sha256": {
+    "cloudtrail_mgmt.json": "568714df0cb43f987592558063c218fd0e1cb7ae360b98b5f3f5a97339d38815",
+    "cloudtrail_s3_data.json": "45955fda2d30dacd10cb9b7cc9fa26c14db026af97e3bfc1b48a11bdf1a9a7f5",
+    "k8s_events.jsonl": "67daa4091ce01149da3f4725c4e8074c894ece11235f5c811e77ce238bb27932",
+    "tetragon.jsonl": "7ba0d79dded706f60f10154d34629c0688e2b9c0c120cc1e38ba828a4be26f48"
+  },
+  "pre_scrub_sha256": {
+    "cloudtrail-validation.txt": "5989251f247c88dc15014b0145964bc55add747010c79214efe956b7bddc2e0d",
+    "cloudtrail_mgmt.json": "85faa399b8f83ac7a942af7451ca596bf515f69ccd8b9889f64384785e925867",
+    "cloudtrail_s3_data.json": "2e7abf5c8aabaa306291cda76adfe92fcd2e8e687069f126e546c43dbb256017",
+    "k8s_events.jsonl": "6eb66a4c32073e8423542b0c9ef1313a4507adbb18901f680b1c52e07ce3a45e",
+    "tetragon.jsonl": "f66763d82fe1d3b3488c501b529c8e42493b6b3c6846e747773e8f3216011b1d"
+  },
+  "pseudonym_scheme": "hmac-sha256",
+  "schema_version": "1.0.0",
+  "scrub_verified": true
+}

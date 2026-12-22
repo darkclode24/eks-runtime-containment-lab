@@ -1,0 +1,193 @@
+{
+  "data_origin": "live_aws",
+  "real_vs_mocked": [
+    {
+      "component": "Tetragon eBPF / BPF LSM kernel telemetry",
+      "live_aws": "Real on EKS AL2023 nodes (TracingPolicyNamespaced)",
+      "notes": "No Docker or WSL2 emulator used.",
+      "windows_offline": "Replayed from JSONL bundles (no eBPF kernel on Windows)"
+    },
+    {
+      "component": "Kubernetes Warning Events",
+      "live_aws": "Real K8s API events emitted by watcher pod",
+      "notes": "Carries incident_id and explains Tier 1 exit code 137.",
+      "windows_offline": "Replayed from scrubbed JSONL records"
+    },
+    {
+      "component": "CloudTrail management and S3 Data Events",
+      "live_aws": "Real dedicated CloudTrail trail with log file validation",
+      "notes": "Measures real T2 - T1 CloudTrail visibility lag.",
+      "windows_offline": "Verified offline with validate-logs receipt and SHA-256"
+    },
+    {
+      "component": "IAM inline Deny (aws:PrincipalTag/kubernetes-pod-uid)",
+      "live_aws": "Real out-of-cluster Lambda revoker on lab-victim-* roles",
+      "notes": "Enforces 10,240-char inline policy cap.",
+      "windows_offline": "Deterministic Python policy builder and circuit breaker"
+    },
+    {
+      "component": "S3 Gateway Endpoint (aws:SourceVpce)",
+      "live_aws": "Real USD 0 S3 Gateway Endpoint bucket policy denial",
+      "notes": "Blocks external STS replay before IAM propagation.",
+      "windows_offline": "Recomputed from captured AccessDenied records (t = 0)"
+    },
+    {
+      "component": "Synthetic unit test fixtures",
+      "live_aws": "Never placed in evidence/",
+      "notes": "Separated from live_aws captures.",
+      "windows_offline": "Stored under tests/fixtures/synthetic/ with data_origin=synthetic"
+    }
+  ],
+  "scenarios": {
+    "identity_bootstrap": {
+      "cloudtrail_lag_ms": 164000,
+      "compromised_pod_uid": "pod-8aa93e7686b6",
+      "data_origin": "live_aws",
+      "iam_revocation_time": null,
+      "iam_time_to_first_403_ms": null,
+      "incident_id": null,
+      "scenario": "identity_bootstrap",
+      "sibling_pod_non_impact": {
+        "checked": true,
+        "compromised_first_403_time": null,
+        "proven": false,
+        "sibling_http_statuses_after_403": [],
+        "sibling_pod_uid": "pod-4c0d4da5f399",
+        "sibling_post_403_success_time": null,
+        "sibling_success_after_compromised_403": false
+      },
+      "t0_ebpf_detection": null,
+      "t1_first_malicious_aws_api": "2026-12-22T20:47:08.000Z",
+      "t2_cloudtrail_visibility": "2026-12-22T20:49:52.000Z"
+    },
+    "scenario3_source_vpce_replay": {
+      "cloudtrail_lag_ms": 198889,
+      "compromised_pod_uid": "pod-4b9a414efdbe",
+      "data_origin": "live_aws",
+      "iam_revocation_time": null,
+      "iam_time_to_first_403_ms": 0,
+      "incident_id": null,
+      "scenario": "scenario3_source_vpce_replay",
+      "sibling_pod_non_impact": {
+        "checked": false,
+        "compromised_first_403_time": "2026-12-22T20:48:42.111Z",
+        "proven": false,
+        "sibling_http_statuses_after_403": [],
+        "sibling_pod_uid": null,
+        "sibling_post_403_success_time": null,
+        "sibling_success_after_compromised_403": false
+      },
+      "t0_ebpf_detection": null,
+      "t1_first_malicious_aws_api": "2026-12-22T20:48:42.111Z",
+      "t2_cloudtrail_visibility": "2026-12-22T20:52:01.000Z"
+    },
+    "scenario3_source_vpce_replay_before_fix": {
+      "cloudtrail_lag_ms": 214666,
+      "compromised_pod_uid": "pod-4b9a414efdbe",
+      "data_origin": "live_aws",
+      "iam_revocation_time": null,
+      "iam_time_to_first_403_ms": null,
+      "incident_id": null,
+      "scenario": "scenario3_source_vpce_replay_before_fix",
+      "sibling_pod_non_impact": {
+        "checked": false,
+        "compromised_first_403_time": null,
+        "proven": false,
+        "sibling_http_statuses_after_403": [],
+        "sibling_pod_uid": null,
+        "sibling_post_403_success_time": null,
+        "sibling_success_after_compromised_403": false
+      },
+      "t0_ebpf_detection": null,
+      "t1_first_malicious_aws_api": "2026-12-22T20:48:26.334Z",
+      "t2_cloudtrail_visibility": "2026-12-22T20:52:01.000Z"
+    },
+    "scenario4_in_process_rce_bypass": {
+      "cloudtrail_lag_ms": 172317,
+      "compromised_pod_uid": "pod-4b9a414efdbe",
+      "data_origin": "live_aws",
+      "iam_revocation_time": null,
+      "iam_time_to_first_403_ms": 0,
+      "incident_id": null,
+      "scenario": "scenario4_in_process_rce_bypass",
+      "sibling_pod_non_impact": {
+        "checked": false,
+        "compromised_first_403_time": "2026-12-22T20:49:08.683Z",
+        "proven": false,
+        "sibling_http_statuses_after_403": [],
+        "sibling_pod_uid": null,
+        "sibling_post_403_success_time": null,
+        "sibling_success_after_compromised_403": false
+      },
+      "t0_ebpf_detection": null,
+      "t1_first_malicious_aws_api": "2026-12-22T20:49:08.683Z",
+      "t2_cloudtrail_visibility": "2026-12-22T20:52:01.000Z"
+    },
+    "tier1_container_escape": {
+      "cloudtrail_lag_ms": null,
+      "compromised_pod_uid": "pod-abc0de8f09f0",
+      "data_origin": "live_aws",
+      "iam_revocation_time": null,
+      "iam_time_to_first_403_ms": null,
+      "incident_id": null,
+      "scenario": "tier1_container_escape",
+      "sibling_pod_non_impact": {
+        "checked": false,
+        "compromised_first_403_time": null,
+        "proven": false,
+        "sibling_http_statuses_after_403": [],
+        "sibling_pod_uid": null,
+        "sibling_post_403_success_time": null,
+        "sibling_success_after_compromised_403": false
+      },
+      "t0_ebpf_detection": "2026-12-22T20:41:29.607Z",
+      "t1_first_malicious_aws_api": null,
+      "t2_cloudtrail_visibility": null
+    },
+    "tier2_credential_pivot": {
+      "cloudtrail_lag_ms": 300880,
+      "compromised_pod_uid": "pod-8aa93e7686b6",
+      "data_origin": "live_aws",
+      "iam_revocation_time": null,
+      "iam_time_to_first_403_ms": null,
+      "incident_id": null,
+      "scenario": "tier2_credential_pivot",
+      "sibling_pod_non_impact": {
+        "checked": true,
+        "compromised_first_403_time": "2026-12-22T20:47:16.000Z",
+        "proven": true,
+        "sibling_http_statuses_after_403": [
+          200
+        ],
+        "sibling_pod_uid": "pod-4c0d4da5f399",
+        "sibling_post_403_success_time": "2026-12-22T20:47:16.465Z",
+        "sibling_success_after_compromised_403": true
+      },
+      "t0_ebpf_detection": "2026-12-22T20:47:09.164Z",
+      "t1_first_malicious_aws_api": "2026-12-22T20:47:09.120Z",
+      "t2_cloudtrail_visibility": "2026-12-22T20:52:10.000Z"
+    },
+    "tier2_credential_pivot_before_fix": {
+      "cloudtrail_lag_ms": null,
+      "compromised_pod_uid": "pod-abc0de8f09f0",
+      "data_origin": "live_aws",
+      "iam_revocation_time": null,
+      "iam_time_to_first_403_ms": null,
+      "incident_id": null,
+      "scenario": "tier2_credential_pivot_before_fix",
+      "sibling_pod_non_impact": {
+        "checked": false,
+        "compromised_first_403_time": null,
+        "proven": false,
+        "sibling_http_statuses_after_403": [],
+        "sibling_pod_uid": null,
+        "sibling_post_403_success_time": null,
+        "sibling_success_after_compromised_403": false
+      },
+      "t0_ebpf_detection": "2026-12-22T20:43:36.711Z",
+      "t1_first_malicious_aws_api": null,
+      "t2_cloudtrail_visibility": null
+    }
+  },
+  "total_events": 31
+}

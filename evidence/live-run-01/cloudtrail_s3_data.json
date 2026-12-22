@@ -1,0 +1,1038 @@
+{
+  "Records": [
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 50,
+        "endTime": 1797972429159,
+        "httpStatusCode": 200,
+        "objectSize": 50,
+        "startTime": 1797972429120,
+        "turnAroundTime": 39,
+        "x-amz-id-2": "wF3FnqUbYFBiCBNapK1mcBUh7weOjLAwPQB4pZdEmupcT35ysKZWM8MpVyOEQyfMEmyTTHh8zxyY8TF9Bcp7HJ0XAB0C3/wQ"
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:10+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Data",
+      "eventID": "pod-26245e0a2bc5",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:09.120Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "MMAQ7JPBEVQTP7WV",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sharedEventID": "pod-b421ad8e5d2d",
+      "sourceIPAddress": "10.20.2.161",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[Boto3/1.45.6 md/Botocore#1.45.6 ua/2.1 os/linux#6.1.193-244.422.amzn2023.x86_64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/E,b,Z,e cfg/retry-mode#standard Botocore/1.45.6]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:47:08Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
+      "vpcEndpointId": "vpce-e4609d504e13"
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 50,
+        "endTime": 1797972429186,
+        "httpStatusCode": 200,
+        "objectSize": 50,
+        "startTime": 1797972429167,
+        "turnAroundTime": 18,
+        "x-amz-id-2": "KKUhZWxX98Nyx7Z1PnCE7lvpPqW4+zhaCPU37CF4wcBIHzPJBrV02snGz7Kd8C5y3MW0V4aUKM4UChfgd/oHniZFxAQrQc+t"
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Data",
+      "eventID": "pod-b52f3b6c8e7c",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:09.167Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "MMAJEDYTWA7KKC8W",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sharedEventID": "pod-1ce63e654801",
+      "sourceIPAddress": "10.20.2.161",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[Boto3/1.45.6 md/Botocore#1.45.6 ua/2.1 os/linux#6.1.193-244.422.amzn2023.x86_64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/E,b,Z,e cfg/retry-mode#standard Botocore/1.45.6]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:47:08Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
+      "vpcEndpointId": "vpce-e4609d504e13"
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 50,
+        "endTime": 1797972430216,
+        "httpStatusCode": 200,
+        "objectSize": 50,
+        "startTime": 1797972430191,
+        "turnAroundTime": 24,
+        "x-amz-id-2": "EViXov6XwyCJ8z3fsKZewNsPoBbM0IIBvm+1pvhn0UDCzTbNq1oNHsZftcenJCxnO5vzez+RXn4ZTwvPyUaXhK80SeFXSIMf"
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:10+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Data",
+      "eventID": "pod-75cf1fb6b54f",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:10.191Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "K7J8MT1VFE35SC7X",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sharedEventID": "pod-ad294a02d9e1",
+      "sourceIPAddress": "10.20.2.161",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[Boto3/1.45.6 md/Botocore#1.45.6 ua/2.1 os/linux#6.1.193-244.422.amzn2023.x86_64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/E,b,Z,e cfg/retry-mode#standard Botocore/1.45.6]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:47:08Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
+      "vpcEndpointId": "vpce-e4609d504e13"
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 50,
+        "endTime": 1797972431238,
+        "httpStatusCode": 200,
+        "objectSize": 50,
+        "startTime": 1797972431219,
+        "turnAroundTime": 18,
+        "x-amz-id-2": "2zA9wehhjMfojskFybP9y8hnHamMLnIA6iHR6sATMgzlts3uhNylb2SAwu/NdpOCa8YIEGrGO63zDjfKZB7NuMLXlM2bLQI0"
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Data",
+      "eventID": "pod-5b724a3dfd7a",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:11.219Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "MAME4FET20VET3P3",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sharedEventID": "pod-2c802512d6f8",
+      "sourceIPAddress": "10.20.2.161",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[Boto3/1.45.6 md/Botocore#1.45.6 ua/2.1 os/linux#6.1.193-244.422.amzn2023.x86_64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/E,b,Z,e cfg/retry-mode#standard Botocore/1.45.6]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:47:08Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
+      "vpcEndpointId": "vpce-e4609d504e13"
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 50,
+        "endTime": 1797972432264,
+        "httpStatusCode": 200,
+        "objectSize": 50,
+        "startTime": 1797972432242,
+        "turnAroundTime": 22,
+        "x-amz-id-2": "7yweh7bsrCDwbXWC2mNATfI7FtiOZCNLgM8Xx0dpkHXp221UbHdaXNKeR4mUZVb8IYPFhqhitxzMq+H5TUNwulWDHfbEaUSb"
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:10+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Data",
+      "eventID": "pod-e900d27b9f05",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:12.242Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "BH25YEEHVN848W4Q",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sharedEventID": "pod-0ec4e29ddb2d",
+      "sourceIPAddress": "10.20.2.161",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[Boto3/1.45.6 md/Botocore#1.45.6 ua/2.1 os/linux#6.1.193-244.422.amzn2023.x86_64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/E,b,Z,e cfg/retry-mode#standard Botocore/1.45.6]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:47:08Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
+      "vpcEndpointId": "vpce-e4609d504e13"
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 50,
+        "endTime": 1797972433296,
+        "httpStatusCode": 200,
+        "objectSize": 50,
+        "startTime": 1797972433269,
+        "turnAroundTime": 27,
+        "x-amz-id-2": "P8byIDNwjRE2gx2UcgpOszjt8+nV+ImluLzsB+QGsLtKI7b/7MY7TSIip3Fb7jI17REe9K6C9oKf9jstU78b9Vk+z1Og0ulz"
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Data",
+      "eventID": "pod-340344508c12",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:13.269Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "799SWBR0J3K3VQ4K",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sharedEventID": "pod-acc724956e83",
+      "sourceIPAddress": "10.20.2.161",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[Boto3/1.45.6 md/Botocore#1.45.6 ua/2.1 os/linux#6.1.193-244.422.amzn2023.x86_64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/E,b,Z,e cfg/retry-mode#standard Botocore/1.45.6]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:47:08Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
+      "vpcEndpointId": "vpce-e4609d504e13"
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 50,
+        "endTime": 1797972434329,
+        "httpStatusCode": 200,
+        "objectSize": 50,
+        "startTime": 1797972434299,
+        "turnAroundTime": 29,
+        "x-amz-id-2": "iYcavm2Vev3j3o/dPhZFACLkUHJ7goy8Kg1H7+tUdlFJGBmNzMpYUVvZ9DvkFc8VfX+oB2qMzLaimsdxg3XWHg1m51msny7N"
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:10+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Data",
+      "eventID": "pod-93bf0fa8cd27",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:14.299Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "0A671XTC36PVGJ1A",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sharedEventID": "pod-6bd46329f4d2",
+      "sourceIPAddress": "10.20.2.161",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[Boto3/1.45.6 md/Botocore#1.45.6 ua/2.1 os/linux#6.1.193-244.422.amzn2023.x86_64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/E,b,Z,e cfg/retry-mode#standard Botocore/1.45.6]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:47:08Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
+      "vpcEndpointId": "vpce-e4609d504e13"
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 50,
+        "endTime": 1797972435360,
+        "httpStatusCode": 200,
+        "objectSize": 50,
+        "startTime": 1797972435333,
+        "turnAroundTime": 27,
+        "x-amz-id-2": "w9LTTpzSMR16yZ2jSCpre21YXR9CTZaqQBMHytQC5yKxaDG11zJLyhtbH01Mdepy9hH7FeDkJuLvXI/aLozOMxUWBH3gbIjT"
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Data",
+      "eventID": "pod-18f9433fdbbe",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:15.333Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "WGXZ4K6N96TJY7GD",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sharedEventID": "pod-08bfdfd9e5ae",
+      "sourceIPAddress": "10.20.2.161",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[Boto3/1.45.6 md/Botocore#1.45.6 ua/2.1 os/linux#6.1.193-244.422.amzn2023.x86_64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/E,b,Z,e cfg/retry-mode#standard Botocore/1.45.6]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:47:08Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
+      "vpcEndpointId": "vpce-e4609d504e13"
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 823,
+        "endTime": 1797972436386,
+        "httpStatusCode": 403,
+        "objectSize": 50,
+        "startTime": 1797972436363,
+        "x-amz-id-2": "cTlWj6eAOcnS7hyQ3F5gAOhnT5sf3JteCHDXxIKBdsRDqnkYeP/Oi7UhKrBGJgsOri5CaYuaFZ9Qf1wA6Fjg774AxBP4vCCc"
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
+      "data_origin": "live_aws",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:ap-southeast-3:acct-c6265a78ef61:key/pod-3a1a22a6947a with an explicit deny in an identity-based policy. Go to https://ap-southeast-3.console.aws.amazon.com/iam/home?region=ap-southeast-3#/authorization-details/7lx6b6xvqhhck34wm36j5h1b1 for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 7lx6b6xvqhhck34wm36j5h1b1",
+      "eventCategory": "Data",
+      "eventID": "pod-41dd82c8eeb8",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:16.363Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "WKT5Q5PEXEBBRY18",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sharedEventID": "pod-8c27c67d9897",
+      "sourceIPAddress": "10.20.2.161",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[Boto3/1.45.6 md/Botocore#1.45.6 ua/2.1 os/linux#6.1.193-244.422.amzn2023.x86_64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/E,b,Z,e cfg/retry-mode#standard Botocore/1.45.6]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:47:08Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
+      "vpcEndpointId": "vpce-e4609d504e13"
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 50,
+        "endTime": 1797972436523,
+        "httpStatusCode": 200,
+        "objectSize": 50,
+        "startTime": 1797972436465,
+        "turnAroundTime": 58,
+        "x-amz-id-2": "SvqI4kTq4yEL2zSVSdBpa8t3KVLfStE4z9MF9Es5ZteJArkkYWdjTzxhx26x0Z4h4moGFCmVxuo="
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:10+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Data",
+      "eventID": "pod-04f8068c016c",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:16.465Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-4c0d4da5f399",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "WKTFADYTX16HHD1H",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "sibling",
+      "scenario": "tier2_credential_pivot",
+      "sharedEventID": "pod-ac81496328da",
+      "sourceIPAddress": "10.20.2.161",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[Boto3/1.45.6 md/Botocore#1.45.6 ua/2.1 os/linux#6.1.193-244.422.amzn2023.x86_64 md/arch#x86_64 lang/python#3.12.16 md/pyimpl#CPython m/E,b,Z,z cfg/retry-mode#standard Botocore/1.45.6]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-950222ec1138",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-ecf9386f9c40",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:47:16Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
+      "vpcEndpointId": "vpce-e4609d504e13"
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 50,
+        "endTime": 1797972506367,
+        "httpStatusCode": 200,
+        "objectSize": 50,
+        "startTime": 1797972506334,
+        "turnAroundTime": 32,
+        "x-amz-id-2": "IvjMpQylU1UeRknmpdBO95LyFsFE9Y4yd6kNAPiTMgxIEGEILtWcPhtpttYsRdKoCK8Uo+k+BdU="
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Data",
+      "eventID": "pod-773af8209c44",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:48:26.334Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-4b9a414efdbe",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "CYBQ7VFSVG27SJAW",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "scenario3_source_vpce_replay_before_fix",
+      "sourceIPAddress": "REDACTED_PUBLIC_IP",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[aws-cli/2.42.4 md/awscrt#0.38.1 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.14.10 md/pyimpl#CPython m/Z,g,E,b,AS cfg/retry-mode#standard md/installer#script-exe sid/a895b62224bf md/prompt#off md/command#s3api.get-object]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-55c00a3ba565",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-d3a89b7a8fae",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:48:10Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      }
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 545,
+        "endTime": 1797972522131,
+        "httpStatusCode": 403,
+        "startTime": 1797972522111,
+        "x-amz-id-2": "gUXpHmCU4MTRc2jHhzpnbouukm/7+GjdUQkjdwErjhc4DOrAZJkyG6pi2aZD972NugRR0UABBUjDMmlF1bJSMUibodphD9XH"
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
+      "data_origin": "live_aws",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-55c00a3ba565 is not authorized to perform: s3:GetObject on resource: \"arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt\" with an explicit deny in a resource-based policy",
+      "eventCategory": "Data",
+      "eventID": "pod-504043471cf7",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:48:42.111Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-4b9a414efdbe",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "H12RZ7AHNVERAXN7",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "scenario3_source_vpce_replay",
+      "sourceIPAddress": "REDACTED_PUBLIC_IP",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[aws-cli/2.42.4 md/awscrt#0.38.1 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.14.10 md/pyimpl#CPython m/Z,g,E,b,AS cfg/retry-mode#standard md/installer#script-exe sid/a895b62224bf md/prompt#off md/command#s3api.get-object]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-55c00a3ba565",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-d3a89b7a8fae",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:48:10Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpce_mismatch": true
+    },
+    {
+      "additionalEventData": {
+        "AuthenticationMethod": "AuthHeader",
+        "CipherSuite": "TLS_AES_128_GCM_SHA256",
+        "SignatureVersion": "SigV4",
+        "bytesTransferredIn": 0,
+        "bytesTransferredOut": 525,
+        "endTime": 1797972548699,
+        "httpStatusCode": 403,
+        "startTime": 1797972548683,
+        "x-amz-id-2": "wsy64/dzaxa6EXzATBnbVH+Qcua9+dLQkegXJ1e0rmyoO89P1C6QjCSuOYa9IeHLTpkpbBFTKEA="
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
+      "data_origin": "live_aws",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-55c00a3ba565 is not authorized to perform: s3:GetObject on resource: \"arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt\" with an explicit deny in a resource-based policy",
+      "eventCategory": "Data",
+      "eventID": "pod-00c2131bfa98",
+      "eventName": "GetObject",
+      "eventSource": "s3.amazonaws.com",
+      "eventTime": "2026-12-22T20:49:08.683Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-4b9a414efdbe",
+      "managementEvent": false,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "ZGPVNHE8NYCWASXK",
+      "requestParameters": {
+        "Host": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "bucketName": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+        "key": "bait/canary.txt"
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::S3::Bucket"
+        },
+        {
+          "ARN": "arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt",
+          "type": "AWS::S3::Object"
+        }
+      ],
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "scenario4_in_process_rce_bypass",
+      "sourceIPAddress": "REDACTED_PUBLIC_IP",
+      "tlsDetails": {
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3.s3.ap-southeast-3.amazonaws.com",
+        "keyExchange": "X25519MLKEM768",
+        "tlsVersion": "TLSv1.3"
+      },
+      "userAgent": "[aws-cli/2.42.4 md/awscrt#0.38.1 ua/2.1 os/windows#11 md/arch#amd64 lang/python#3.14.10 md/pyimpl#CPython m/Z,g,E,b,AS cfg/retry-mode#standard md/installer#script-exe sid/a895b62224bf md/prompt#off md/command#s3api.get-object]",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-55c00a3ba565",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-d3a89b7a8fae",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:48:10Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      },
+      "vpce_mismatch": true
+    }
+  ]
+}

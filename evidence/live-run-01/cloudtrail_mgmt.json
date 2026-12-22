@@ -1,0 +1,405 @@
+{
+  "Records": [
+    {
+      "additionalEventData": {
+        "ExtendedRequestId": "MTphcC1zb3V0aGVhc3QtMzpTOjE3OTc5NzExMzY5OTk6UjpGcm9mQU0wQw=="
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:30:22+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Management",
+      "eventID": "pod-075f5293f50f",
+      "eventName": "AssumeRole",
+      "eventSource": "sts.amazonaws.com",
+      "eventTime": "2026-12-22T20:25:37Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-abc0de8f09f0",
+      "managementEvent": true,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "pod-d3ee5d395120",
+      "requestParameters": {
+        "durationSeconds": 21600,
+        "roleArn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+        "roleSessionName": "eks-eks-runtim-victim-app-pod-36daebe14d35",
+        "tags": [
+          {
+            "key": "eks-cluster-arn",
+            "value": "arn:aws:eks:ap-southeast-3:acct-c6265a78ef61:cluster/eks-runtime-containment-lab"
+          },
+          {
+            "key": "eks-cluster-name",
+            "value": "eks-runtime-containment-lab"
+          },
+          {
+            "key": "kubernetes-namespace",
+            "value": "victim-app"
+          },
+          {
+            "key": "kubernetes-service-account",
+            "value": "victim-app"
+          },
+          {
+            "key": "kubernetes-pod-name",
+            "value": "victim-app-55d9d77d48-gxz72"
+          },
+          {
+            "key": "kubernetes-pod-uid",
+            "value": "pod-abc0de8f09f0"
+          }
+        ],
+        "transitiveTagKeys": [
+          "eks-cluster-arn",
+          "eks-cluster-name",
+          "kubernetes-namespace",
+          "kubernetes-service-account",
+          "kubernetes-pod-name",
+          "kubernetes-pod-uid"
+        ]
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::IAM::Role"
+        }
+      ],
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-49cefde4f223",
+          "assumedRoleId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-36daebe14d35"
+        },
+        "credentials": {
+          "accessKeyId": "REDACTED_ACCESS_KEY",
+          "expiration": "2026-12-23T02:25:37Z",
+          "sessionToken": "REDACTED_SESSION_TOKEN"
+        },
+        "packedPolicySize": 33,
+        "sessionTokenSize": 1364,
+        "sessionTokenUtilization": 33
+      },
+      "scenario": "identity_bootstrap",
+      "sharedEventID": "pod-0b48a8aea81d",
+      "sourceIPAddress": "pods.eks.amazonaws.com",
+      "userAgent": "pods.eks.amazonaws.com",
+      "userIdentity": {
+        "invokedBy": "pods.eks.amazonaws.com",
+        "type": "AWSService"
+      }
+    },
+    {
+      "additionalEventData": {
+        "ExtendedRequestId": "MTphcC1zb3V0aGVhc3QtMzpTOjE3OTc5NzI0Mjg4MzE6UjpPR3NVdDk1RQ=="
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:49:52+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Management",
+      "eventID": "pod-3f9042dae18e",
+      "eventName": "AssumeRole",
+      "eventSource": "sts.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:08Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "managementEvent": true,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "pod-bea80f74e2d3",
+      "requestParameters": {
+        "durationSeconds": 21600,
+        "roleArn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+        "roleSessionName": "eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "tags": [
+          {
+            "key": "eks-cluster-arn",
+            "value": "arn:aws:eks:ap-southeast-3:acct-c6265a78ef61:cluster/eks-runtime-containment-lab"
+          },
+          {
+            "key": "eks-cluster-name",
+            "value": "eks-runtime-containment-lab"
+          },
+          {
+            "key": "kubernetes-namespace",
+            "value": "victim-app"
+          },
+          {
+            "key": "kubernetes-service-account",
+            "value": "victim-app"
+          },
+          {
+            "key": "kubernetes-pod-name",
+            "value": "victim-app-55d9d77d48-j7w5l"
+          },
+          {
+            "key": "kubernetes-pod-uid",
+            "value": "pod-8aa93e7686b6"
+          }
+        ],
+        "transitiveTagKeys": [
+          "eks-cluster-arn",
+          "eks-cluster-name",
+          "kubernetes-namespace",
+          "kubernetes-service-account",
+          "kubernetes-pod-name",
+          "kubernetes-pod-uid"
+        ]
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::IAM::Role"
+        }
+      ],
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
+          "assumedRoleId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005"
+        },
+        "credentials": {
+          "accessKeyId": "REDACTED_ACCESS_KEY",
+          "expiration": "2026-12-23T02:47:08Z",
+          "sessionToken": "REDACTED_SESSION_TOKEN"
+        },
+        "packedPolicySize": 33,
+        "sessionTokenSize": 1364,
+        "sessionTokenUtilization": 33
+      },
+      "role_kind": "compromised",
+      "scenario": "identity_bootstrap",
+      "sharedEventID": "pod-c7b2237a013c",
+      "sourceIPAddress": "pods.eks.amazonaws.com",
+      "userAgent": "pods.eks.amazonaws.com",
+      "userIdentity": {
+        "invokedBy": "pods.eks.amazonaws.com",
+        "type": "AWSService"
+      }
+    },
+    {
+      "additionalEventData": {
+        "ExtendedRequestId": "MTphcC1zb3V0aGVhc3QtMzpTOjE3OTc5NzI0MzY0MTU6Ujo4WU1ub25pVg=="
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:49:52+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Management",
+      "eventID": "pod-6c5de408033d",
+      "eventName": "AssumeRole",
+      "eventSource": "sts.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:16Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-4c0d4da5f399",
+      "managementEvent": true,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "pod-fd0208c44bc3",
+      "requestParameters": {
+        "durationSeconds": 21600,
+        "roleArn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+        "roleSessionName": "eks-eks-runtim-victim-app-pod-ecf9386f9c40",
+        "tags": [
+          {
+            "key": "eks-cluster-arn",
+            "value": "arn:aws:eks:ap-southeast-3:acct-c6265a78ef61:cluster/eks-runtime-containment-lab"
+          },
+          {
+            "key": "eks-cluster-name",
+            "value": "eks-runtime-containment-lab"
+          },
+          {
+            "key": "kubernetes-namespace",
+            "value": "victim-app"
+          },
+          {
+            "key": "kubernetes-service-account",
+            "value": "victim-app"
+          },
+          {
+            "key": "kubernetes-pod-name",
+            "value": "victim-app-55d9d77d48-tdh4n"
+          },
+          {
+            "key": "kubernetes-pod-uid",
+            "value": "pod-4c0d4da5f399"
+          }
+        ],
+        "transitiveTagKeys": [
+          "eks-cluster-arn",
+          "eks-cluster-name",
+          "kubernetes-namespace",
+          "kubernetes-service-account",
+          "kubernetes-pod-name",
+          "kubernetes-pod-uid"
+        ]
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::IAM::Role"
+        }
+      ],
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-950222ec1138",
+          "assumedRoleId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-ecf9386f9c40"
+        },
+        "credentials": {
+          "accessKeyId": "REDACTED_ACCESS_KEY",
+          "expiration": "2026-12-23T02:47:16Z",
+          "sessionToken": "REDACTED_SESSION_TOKEN"
+        },
+        "packedPolicySize": 33,
+        "sessionTokenSize": 1364,
+        "sessionTokenUtilization": 33
+      },
+      "role_kind": "sibling",
+      "scenario": "identity_bootstrap",
+      "sharedEventID": "pod-457356212354",
+      "sourceIPAddress": "pods.eks.amazonaws.com",
+      "userAgent": "pods.eks.amazonaws.com",
+      "userIdentity": {
+        "invokedBy": "pods.eks.amazonaws.com",
+        "type": "AWSService"
+      }
+    },
+    {
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:49:52+00:00",
+      "data_origin": "live_aws",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:ap-southeast-3:acct-c6265a78ef61:key/pod-3a1a22a6947a with an explicit deny in an identity-based policy. Go to https://ap-southeast-3.console.aws.amazon.com/iam/home?region=ap-southeast-3#/authorization-details/7lx6b6xvqhhck34wm36j5h1b1 for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 7lx6b6xvqhhck34wm36j5h1b1",
+      "eventCategory": "Management",
+      "eventID": "pod-74509e31ab2e",
+      "eventName": "Decrypt",
+      "eventSource": "kms.amazonaws.com",
+      "eventTime": "2026-12-22T20:47:16Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "managementEvent": true,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "pod-f3915a89f2f1",
+      "requestParameters": null,
+      "responseElements": null,
+      "role_kind": "compromised",
+      "scenario": "tier2_credential_pivot",
+      "sourceIPAddress": "fas.s3.amazonaws.com",
+      "userAgent": "fas.s3.amazonaws.com",
+      "userIdentity": {
+        "accessKeyId": "REDACTED_ACCESS_KEY",
+        "accountId": "REDACTED_ACCOUNT_ID",
+        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
+        "invokedBy": "fas.s3.amazonaws.com",
+        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "sessionContext": {
+          "attributes": {
+            "creationDate": "2026-12-22T20:47:08Z",
+            "mfaAuthenticated": "false"
+          },
+          "sessionIssuer": {
+            "accountId": "REDACTED_ACCOUNT_ID",
+            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "type": "Role",
+            "userName": "lab-victim-app"
+          }
+        },
+        "type": "AssumedRole"
+      }
+    },
+    {
+      "additionalEventData": {
+        "ExtendedRequestId": "MTphcC1zb3V0aGVhc3QtMzpTOjE3OTc5NzI0OTA0NDM6UjpHc29JYXp0YQ=="
+      },
+      "awsRegion": "ap-southeast-3",
+      "cloudtrail_visible_time": "2026-12-22T20:49:52+00:00",
+      "data_origin": "live_aws",
+      "eventCategory": "Management",
+      "eventID": "pod-552a3bf55cf3",
+      "eventName": "AssumeRole",
+      "eventSource": "sts.amazonaws.com",
+      "eventTime": "2026-12-22T20:48:10Z",
+      "eventType": "AwsApiCall",
+      "eventVersion": "1.11",
+      "kubernetes_pod_uid": "pod-4b9a414efdbe",
+      "managementEvent": true,
+      "readOnly": true,
+      "recipientAccountId": "REDACTED_ACCOUNT_ID",
+      "requestID": "pod-d37232fc1e1a",
+      "requestParameters": {
+        "durationSeconds": 21600,
+        "roleArn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+        "roleSessionName": "eks-eks-runtim-victim-app-pod-d3a89b7a8fae",
+        "tags": [
+          {
+            "key": "eks-cluster-arn",
+            "value": "arn:aws:eks:ap-southeast-3:acct-c6265a78ef61:cluster/eks-runtime-containment-lab"
+          },
+          {
+            "key": "eks-cluster-name",
+            "value": "eks-runtime-containment-lab"
+          },
+          {
+            "key": "kubernetes-namespace",
+            "value": "victim-app"
+          },
+          {
+            "key": "kubernetes-service-account",
+            "value": "victim-app"
+          },
+          {
+            "key": "kubernetes-pod-name",
+            "value": "victim-app-55d9d77d48-m7pcd"
+          },
+          {
+            "key": "kubernetes-pod-uid",
+            "value": "pod-4b9a414efdbe"
+          }
+        ],
+        "transitiveTagKeys": [
+          "eks-cluster-arn",
+          "eks-cluster-name",
+          "kubernetes-namespace",
+          "kubernetes-service-account",
+          "kubernetes-pod-name",
+          "kubernetes-pod-uid"
+        ]
+      },
+      "resources": [
+        {
+          "ARN": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
+          "accountId": "REDACTED_ACCOUNT_ID",
+          "type": "AWS::IAM::Role"
+        }
+      ],
+      "responseElements": {
+        "assumedRoleUser": {
+          "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-55c00a3ba565",
+          "assumedRoleId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-d3a89b7a8fae"
+        },
+        "credentials": {
+          "accessKeyId": "REDACTED_ACCESS_KEY",
+          "expiration": "2026-12-23T02:48:10Z",
+          "sessionToken": "REDACTED_SESSION_TOKEN"
+        },
+        "packedPolicySize": 33,
+        "sessionTokenSize": 1364,
+        "sessionTokenUtilization": 33
+      },
+      "role_kind": "compromised",
+      "scenario": "identity_bootstrap",
+      "sharedEventID": "pod-49b18efa60c9",
+      "sourceIPAddress": "pods.eks.amazonaws.com",
+      "userAgent": "pods.eks.amazonaws.com",
+      "userIdentity": {
+        "invokedBy": "pods.eks.amazonaws.com",
+        "type": "AWSService"
+      }
+    }
+  ]
+}
