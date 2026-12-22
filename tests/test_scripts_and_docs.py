@@ -151,9 +151,12 @@ def test_required_docs_and_sections_exist() -> None:
 
 
 def test_zero_em_dashes_across_scripts_docs_evidence_and_readme() -> None:
+    binary_suffixes = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".pdf"}
     targets: list[Path] = [REPO_ROOT / "README.md"]
     for directory in (SCRIPTS_DIR, DOCS_DIR, EVIDENCE_DIR):
-        targets.extend(p for p in directory.rglob("*") if p.is_file())
+        targets.extend(
+            p for p in directory.rglob("*") if p.is_file() and p.suffix.lower() not in binary_suffixes
+        )
 
     offenders: list[str] = []
     for path in sorted(targets):
