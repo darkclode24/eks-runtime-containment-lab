@@ -18,13 +18,13 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:10+00:00",
       "data_origin": "live_aws",
       "eventCategory": "Data",
-      "eventID": "pod-26245e0a2bc5",
+      "eventID": "evt-6531d3a5ea62",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:47:09.120Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "kubernetes_pod_uid": "pod-0f12c3dd50b9",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -48,7 +48,7 @@
       "responseElements": null,
       "role_kind": "compromised",
       "scenario": "tier2_credential_pivot",
-      "sharedEventID": "pod-b421ad8e5d2d",
+      "sharedEventID": "evt-6d1852e8c096",
       "sourceIPAddress": "10.20.2.161",
       "tlsDetails": {
         "cipherSuite": "TLS_AES_128_GCM_SHA256",
@@ -60,8 +60,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-622f2d5af634",
+        "principalId": "roleid-3651693bd27b:sess-622f2d5af634",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:47:08Z",
@@ -69,8 +69,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -78,7 +78,7 @@
         "type": "AssumedRole"
       },
       "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
-      "vpcEndpointId": "vpce-e4609d504e13"
+      "vpcEndpointId": "vpce-28b0fb36cfea"
     },
     {
       "additionalEventData": {
@@ -98,13 +98,13 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
       "data_origin": "live_aws",
       "eventCategory": "Data",
-      "eventID": "pod-b52f3b6c8e7c",
+      "eventID": "evt-16e1a5650447",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:47:09.167Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "kubernetes_pod_uid": "pod-0f12c3dd50b9",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -128,7 +128,7 @@
       "responseElements": null,
       "role_kind": "compromised",
       "scenario": "tier2_credential_pivot",
-      "sharedEventID": "pod-1ce63e654801",
+      "sharedEventID": "evt-e1e4ed580f42",
       "sourceIPAddress": "10.20.2.161",
       "tlsDetails": {
         "cipherSuite": "TLS_AES_128_GCM_SHA256",
@@ -140,8 +140,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-622f2d5af634",
+        "principalId": "roleid-3651693bd27b:sess-622f2d5af634",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:47:08Z",
@@ -149,8 +149,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -158,7 +158,7 @@
         "type": "AssumedRole"
       },
       "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
-      "vpcEndpointId": "vpce-e4609d504e13"
+      "vpcEndpointId": "vpce-28b0fb36cfea"
     },
     {
       "additionalEventData": {
@@ -178,13 +178,13 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:10+00:00",
       "data_origin": "live_aws",
       "eventCategory": "Data",
-      "eventID": "pod-75cf1fb6b54f",
+      "eventID": "evt-69c95956f036",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:47:10.191Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "kubernetes_pod_uid": "pod-0f12c3dd50b9",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -208,7 +208,7 @@
       "responseElements": null,
       "role_kind": "compromised",
       "scenario": "tier2_credential_pivot",
-      "sharedEventID": "pod-ad294a02d9e1",
+      "sharedEventID": "evt-2769260b44b2",
       "sourceIPAddress": "10.20.2.161",
       "tlsDetails": {
         "cipherSuite": "TLS_AES_128_GCM_SHA256",
@@ -220,8 +220,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-622f2d5af634",
+        "principalId": "roleid-3651693bd27b:sess-622f2d5af634",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:47:08Z",
@@ -229,8 +229,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -238,7 +238,7 @@
         "type": "AssumedRole"
       },
       "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
-      "vpcEndpointId": "vpce-e4609d504e13"
+      "vpcEndpointId": "vpce-28b0fb36cfea"
     },
     {
       "additionalEventData": {
@@ -258,13 +258,13 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
       "data_origin": "live_aws",
       "eventCategory": "Data",
-      "eventID": "pod-5b724a3dfd7a",
+      "eventID": "evt-1933825a1893",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:47:11.219Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "kubernetes_pod_uid": "pod-0f12c3dd50b9",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -288,7 +288,7 @@
       "responseElements": null,
       "role_kind": "compromised",
       "scenario": "tier2_credential_pivot",
-      "sharedEventID": "pod-2c802512d6f8",
+      "sharedEventID": "evt-818c8ae0ff60",
       "sourceIPAddress": "10.20.2.161",
       "tlsDetails": {
         "cipherSuite": "TLS_AES_128_GCM_SHA256",
@@ -300,8 +300,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-622f2d5af634",
+        "principalId": "roleid-3651693bd27b:sess-622f2d5af634",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:47:08Z",
@@ -309,8 +309,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -318,7 +318,7 @@
         "type": "AssumedRole"
       },
       "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
-      "vpcEndpointId": "vpce-e4609d504e13"
+      "vpcEndpointId": "vpce-28b0fb36cfea"
     },
     {
       "additionalEventData": {
@@ -338,13 +338,13 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:10+00:00",
       "data_origin": "live_aws",
       "eventCategory": "Data",
-      "eventID": "pod-e900d27b9f05",
+      "eventID": "evt-d69b6b60b5a4",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:47:12.242Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "kubernetes_pod_uid": "pod-0f12c3dd50b9",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -368,7 +368,7 @@
       "responseElements": null,
       "role_kind": "compromised",
       "scenario": "tier2_credential_pivot",
-      "sharedEventID": "pod-0ec4e29ddb2d",
+      "sharedEventID": "evt-e212cbb65437",
       "sourceIPAddress": "10.20.2.161",
       "tlsDetails": {
         "cipherSuite": "TLS_AES_128_GCM_SHA256",
@@ -380,8 +380,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-622f2d5af634",
+        "principalId": "roleid-3651693bd27b:sess-622f2d5af634",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:47:08Z",
@@ -389,8 +389,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -398,7 +398,7 @@
         "type": "AssumedRole"
       },
       "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
-      "vpcEndpointId": "vpce-e4609d504e13"
+      "vpcEndpointId": "vpce-28b0fb36cfea"
     },
     {
       "additionalEventData": {
@@ -418,13 +418,13 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
       "data_origin": "live_aws",
       "eventCategory": "Data",
-      "eventID": "pod-340344508c12",
+      "eventID": "evt-e76dee8f56fb",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:47:13.269Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "kubernetes_pod_uid": "pod-0f12c3dd50b9",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -448,7 +448,7 @@
       "responseElements": null,
       "role_kind": "compromised",
       "scenario": "tier2_credential_pivot",
-      "sharedEventID": "pod-acc724956e83",
+      "sharedEventID": "evt-96a3c5eb7462",
       "sourceIPAddress": "10.20.2.161",
       "tlsDetails": {
         "cipherSuite": "TLS_AES_128_GCM_SHA256",
@@ -460,8 +460,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-622f2d5af634",
+        "principalId": "roleid-3651693bd27b:sess-622f2d5af634",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:47:08Z",
@@ -469,8 +469,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -478,7 +478,7 @@
         "type": "AssumedRole"
       },
       "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
-      "vpcEndpointId": "vpce-e4609d504e13"
+      "vpcEndpointId": "vpce-28b0fb36cfea"
     },
     {
       "additionalEventData": {
@@ -498,13 +498,13 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:10+00:00",
       "data_origin": "live_aws",
       "eventCategory": "Data",
-      "eventID": "pod-93bf0fa8cd27",
+      "eventID": "evt-2d080ab749eb",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:47:14.299Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "kubernetes_pod_uid": "pod-0f12c3dd50b9",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -528,7 +528,7 @@
       "responseElements": null,
       "role_kind": "compromised",
       "scenario": "tier2_credential_pivot",
-      "sharedEventID": "pod-6bd46329f4d2",
+      "sharedEventID": "evt-8131b9437ed3",
       "sourceIPAddress": "10.20.2.161",
       "tlsDetails": {
         "cipherSuite": "TLS_AES_128_GCM_SHA256",
@@ -540,8 +540,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-622f2d5af634",
+        "principalId": "roleid-3651693bd27b:sess-622f2d5af634",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:47:08Z",
@@ -549,8 +549,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -558,7 +558,7 @@
         "type": "AssumedRole"
       },
       "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
-      "vpcEndpointId": "vpce-e4609d504e13"
+      "vpcEndpointId": "vpce-28b0fb36cfea"
     },
     {
       "additionalEventData": {
@@ -578,13 +578,13 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
       "data_origin": "live_aws",
       "eventCategory": "Data",
-      "eventID": "pod-18f9433fdbbe",
+      "eventID": "evt-0c0d07e2a7f6",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:47:15.333Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "kubernetes_pod_uid": "pod-0f12c3dd50b9",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -608,7 +608,7 @@
       "responseElements": null,
       "role_kind": "compromised",
       "scenario": "tier2_credential_pivot",
-      "sharedEventID": "pod-08bfdfd9e5ae",
+      "sharedEventID": "evt-65ad0429df13",
       "sourceIPAddress": "10.20.2.161",
       "tlsDetails": {
         "cipherSuite": "TLS_AES_128_GCM_SHA256",
@@ -620,8 +620,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-622f2d5af634",
+        "principalId": "roleid-3651693bd27b:sess-622f2d5af634",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:47:08Z",
@@ -629,8 +629,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -638,7 +638,7 @@
         "type": "AssumedRole"
       },
       "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
-      "vpcEndpointId": "vpce-e4609d504e13"
+      "vpcEndpointId": "vpce-28b0fb36cfea"
     },
     {
       "additionalEventData": {
@@ -657,15 +657,15 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
       "data_origin": "live_aws",
       "errorCode": "AccessDenied",
-      "errorMessage": "User: arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:ap-southeast-3:acct-c6265a78ef61:key/pod-3a1a22a6947a with an explicit deny in an identity-based policy. Go to https://ap-southeast-3.console.aws.amazon.com/iam/home?region=ap-southeast-3#/authorization-details/7lx6b6xvqhhck34wm36j5h1b1 for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: 7lx6b6xvqhhck34wm36j5h1b1",
+      "errorMessage": "User: arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-622f2d5af634 is not authorized to perform: kms:Decrypt on resource: arn:aws:kms:ap-southeast-3:acct-8676ca94338c:key/kms-cf0a6055b8ad with an explicit deny in an identity-based policy. Go to https://ap-southeast-3.console.aws.amazon.com/iam/home?region=ap-southeast-3#/authorization-details/REDACTED_AUTH_DETAILS_ID for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: REDACTED_AUTH_DETAILS_ID",
       "eventCategory": "Data",
-      "eventID": "pod-41dd82c8eeb8",
+      "eventID": "evt-55dcdaaf2f6d",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:47:16.363Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-8aa93e7686b6",
+      "kubernetes_pod_uid": "pod-0f12c3dd50b9",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -689,7 +689,7 @@
       "responseElements": null,
       "role_kind": "compromised",
       "scenario": "tier2_credential_pivot",
-      "sharedEventID": "pod-8c27c67d9897",
+      "sharedEventID": "evt-68ca04ccc8b6",
       "sourceIPAddress": "10.20.2.161",
       "tlsDetails": {
         "cipherSuite": "TLS_AES_128_GCM_SHA256",
@@ -701,8 +701,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-b3a8c4804d3e",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-0f19b5db6005",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-622f2d5af634",
+        "principalId": "roleid-3651693bd27b:sess-622f2d5af634",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:47:08Z",
@@ -710,8 +710,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -719,7 +719,7 @@
         "type": "AssumedRole"
       },
       "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
-      "vpcEndpointId": "vpce-e4609d504e13"
+      "vpcEndpointId": "vpce-28b0fb36cfea"
     },
     {
       "additionalEventData": {
@@ -739,13 +739,13 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:10+00:00",
       "data_origin": "live_aws",
       "eventCategory": "Data",
-      "eventID": "pod-04f8068c016c",
+      "eventID": "evt-0166775895da",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:47:16.465Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-4c0d4da5f399",
+      "kubernetes_pod_uid": "pod-c2226d4d49c7",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -769,7 +769,7 @@
       "responseElements": null,
       "role_kind": "sibling",
       "scenario": "tier2_credential_pivot",
-      "sharedEventID": "pod-ac81496328da",
+      "sharedEventID": "evt-b14b40732ea3",
       "sourceIPAddress": "10.20.2.161",
       "tlsDetails": {
         "cipherSuite": "TLS_AES_128_GCM_SHA256",
@@ -781,8 +781,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-950222ec1138",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-ecf9386f9c40",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-3220c2126f69",
+        "principalId": "roleid-3651693bd27b:sess-3220c2126f69",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:47:16Z",
@@ -790,8 +790,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -799,7 +799,7 @@
         "type": "AssumedRole"
       },
       "vpcEndpointAccountId": "REDACTED_ACCOUNT_ID",
-      "vpcEndpointId": "vpce-e4609d504e13"
+      "vpcEndpointId": "vpce-28b0fb36cfea"
     },
     {
       "additionalEventData": {
@@ -819,13 +819,13 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
       "data_origin": "live_aws",
       "eventCategory": "Data",
-      "eventID": "pod-773af8209c44",
+      "eventID": "evt-1f36c8961ab6",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:48:26.334Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-4b9a414efdbe",
+      "kubernetes_pod_uid": "pod-02cf856f6ff1",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -860,8 +860,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-55c00a3ba565",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-d3a89b7a8fae",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-96c68041bd85",
+        "principalId": "roleid-3651693bd27b:sess-96c68041bd85",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:48:10Z",
@@ -869,8 +869,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -894,15 +894,15 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
       "data_origin": "live_aws",
       "errorCode": "AccessDenied",
-      "errorMessage": "User: arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-55c00a3ba565 is not authorized to perform: s3:GetObject on resource: \"arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt\" with an explicit deny in a resource-based policy",
+      "errorMessage": "User: arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-96c68041bd85 is not authorized to perform: s3:GetObject on resource: \"arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt\" with an explicit deny in a resource-based policy",
       "eventCategory": "Data",
-      "eventID": "pod-504043471cf7",
+      "eventID": "evt-46b6927a2189",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:48:42.111Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-4b9a414efdbe",
+      "kubernetes_pod_uid": "pod-02cf856f6ff1",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -937,8 +937,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-55c00a3ba565",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-d3a89b7a8fae",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-96c68041bd85",
+        "principalId": "roleid-3651693bd27b:sess-96c68041bd85",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:48:10Z",
@@ -946,8 +946,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }
@@ -972,15 +972,15 @@
       "cloudtrail_visible_time": "2026-12-22T20:52:01+00:00",
       "data_origin": "live_aws",
       "errorCode": "AccessDenied",
-      "errorMessage": "User: arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-55c00a3ba565 is not authorized to perform: s3:GetObject on resource: \"arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt\" with an explicit deny in a resource-based policy",
+      "errorMessage": "User: arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-96c68041bd85 is not authorized to perform: s3:GetObject on resource: \"arn:aws:s3:::lab-bait-REDACTED_ACCOUNT_ID-ap-southeast-3/bait/canary.txt\" with an explicit deny in a resource-based policy",
       "eventCategory": "Data",
-      "eventID": "pod-00c2131bfa98",
+      "eventID": "evt-8e761a0fc01e",
       "eventName": "GetObject",
       "eventSource": "s3.amazonaws.com",
       "eventTime": "2026-12-22T20:49:08.683Z",
       "eventType": "AwsApiCall",
       "eventVersion": "1.11",
-      "kubernetes_pod_uid": "pod-4b9a414efdbe",
+      "kubernetes_pod_uid": "pod-02cf856f6ff1",
       "managementEvent": false,
       "readOnly": true,
       "recipientAccountId": "REDACTED_ACCOUNT_ID",
@@ -1015,8 +1015,8 @@
       "userIdentity": {
         "accessKeyId": "REDACTED_ACCESS_KEY",
         "accountId": "REDACTED_ACCOUNT_ID",
-        "arn": "arn:aws:sts::acct-c6265a78ef61:assumed-role/lab-victim-app/sess-55c00a3ba565",
-        "principalId": "AROA4GWDEBWVB2XAAKPYK:eks-eks-runtim-victim-app-pod-d3a89b7a8fae",
+        "arn": "arn:aws:sts::acct-8676ca94338c:assumed-role/lab-victim-app/sess-96c68041bd85",
+        "principalId": "roleid-3651693bd27b:sess-96c68041bd85",
         "sessionContext": {
           "attributes": {
             "creationDate": "2026-12-22T20:48:10Z",
@@ -1024,8 +1024,8 @@
           },
           "sessionIssuer": {
             "accountId": "REDACTED_ACCOUNT_ID",
-            "arn": "arn:aws:iam::acct-c6265a78ef61:role/lab-victim-app",
-            "principalId": "AROA4GWDEBWVB2XAAKPYK",
+            "arn": "arn:aws:iam::acct-8676ca94338c:role/lab-victim-app",
+            "principalId": "roleid-3651693bd27b",
             "type": "Role",
             "userName": "lab-victim-app"
           }

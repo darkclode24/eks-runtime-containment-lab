@@ -19,6 +19,7 @@ REDACTED_SECRET_KEY = "REDACTED_SECRET_KEY"
 REDACTED_SESSION_TOKEN = "REDACTED_SESSION_TOKEN"
 REDACTED_JWT = "REDACTED_JWT"
 REDACTED_PUBLIC_IP = "REDACTED_PUBLIC_IP"
+REDACTED_AUTH_DETAILS_ID = "REDACTED_AUTH_DETAILS_ID"
 
 UUID_RE = re.compile(
     r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"
@@ -30,9 +31,29 @@ ARN_RE = re.compile(
 ARN_NUMERIC_ACCOUNT_RE = re.compile(r"arn:aws(?:-[a-z0-9-]+)?:[a-z0-9-]+:[a-z0-9-]*:\d{12}:")
 STANDALONE_12_DIGIT_RE = re.compile(r"(?<![A-Za-z0-9])(\d{12})(?![A-Za-z0-9])")
 ACCESS_KEY_RE = re.compile(r"\b((?:AKIA|ASIA)[A-Z0-9]{16})\b")
+ROLE_ID_RE = re.compile(r"\bAROA[A-Z0-9]{17}\b")
+AUTH_DETAILS_URL_RE = re.compile(
+    r"(authorization-details/)(?!REDACTED_AUTH_DETAILS_ID\b)([a-z0-9]{20,})"
+)
+AUTH_DETAILS_ID_RE = re.compile(
+    r"(authorization id:\s*)(?!REDACTED_AUTH_DETAILS_ID\b)([a-z0-9]{20,})",
+    re.IGNORECASE,
+)
+KMS_KEY_UUID_RE = re.compile(
+    r"(key/)(" + UUID_RE.pattern + r")",
+    re.IGNORECASE,
+)
+POD_UID_INLINE_RE = re.compile(
+    r"(pod[_-]uid=)(" + UUID_RE.pattern + r")",
+    re.IGNORECASE,
+)
 JWT_RE = re.compile(r"\beyJ[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]{6,}(?:\.[A-Za-z0-9_-]+)?\b")
 IPV4_RE = re.compile(r"(?<![0-9.])((?:\d{1,3}\.){3}\d{1,3})(?![0-9.])")
 VPCE_ID_RE = re.compile(r"\bvpce-[0-9a-f]{8,17}\b")
+PSEUDO_TOKEN_RE = re.compile(
+    r"\b(?:pod|acct|sess|vpce|evt|req|kms|id|roleid)-[0-9a-f]{12}\b"
+)
+PSEUDO_PREFIXES = ("inc-", "pod-", "evt-", "req-", "kms-", "id-", "acct-", "sess-", "vpce-", "roleid-")
 
 SECRET_KEY_NAMES_ACCESS = frozenset(
     {"secretaccesskey", "secret_access_key", "aws_secret_access_key"}
@@ -41,7 +62,20 @@ SECRET_KEY_NAMES_TOKEN = frozenset(
     {"sessiontoken", "session_token", "aws_session_token", "id_token", "access_token", "jwt"}
 )
 POD_UID_KEYS = frozenset({"kubernetes_pod_uid", "kubernetes-pod-uid", "pod_uid"})
-SESSION_ID_KEYS = frozenset({"principalId", "principal_id", "roleSessionName", "role_session_name", "session_id"})
+EVENT_UUID_KEYS = frozenset({"eventid", "sharedeventid"})
+REQUEST_UUID_KEYS = frozenset({"requestid"})
+POD_UID_PARENT_KEYS = frozenset({"pod", "involvedobject"})
+SESSION_ID_KEYS = frozenset(
+    {
+        "principalid",
+        "principal_id",
+        "rolesessionname",
+        "role_session_name",
+        "assumedroleid",
+        "assumed_role_id",
+        "session_id",
+    }
+)
 
 ALLOWED_PRIVATE_NETWORKS = (
     ipaddress.ip_network("10.0.0.0/8"),
@@ -114,7 +148,27 @@ def _scrub_arn(match: re.Match[str], salt: str) -> str:
     return f"{prefix}{acct_pseudo}{suffix}"
 
 
-def _scrub_string(value: str, salt: str, *, key_name: str | None = None) -> str:
+def _uuid_prefix_for_key(key_name: str | None, parent_key: str | None) -> str:
+    lower_key = (key_name or "").lower()
+    lower_parent = (parent_key or "").lower()
+    if lower_key in POD_UID_KEYS:
+        return "pod"
+    if lower_key == "uid" and lower_parent in POD_UID_PARENT_KEYS:
+        return "pod"
+    if lower_key in EVENT_UUID_KEYS:
+        return "evt"
+    if lower_key in REQUEST_UUID_KEYS:
+        return "req"
+    return "id"
+
+
+def _scrub_string(
+    value: str,
+    salt: str,
+    *,
+    key_name: str | None = None,
+    parent_key: str | None = None,
+) -> str:
     if not value:
         return value
 
@@ -133,31 +187,50 @@ def _scrub_string(value: str, salt: str, *, key_name: str | None = None) -> str:
     text = JWT_RE.sub(REDACTED_JWT, text)
     # 2. Strip AKIA/ASIA access keys.
     text = ACCESS_KEY_RE.sub(REDACTED_ACCESS_KEY, text)
-    # 3. Pseudonymize ARNs (account ID + assumed-role session suffix).
+    # 3. Strip IAM authorization-details IDs from error messages.
+    text = AUTH_DETAILS_URL_RE.sub(rf"\1{REDACTED_AUTH_DETAILS_ID}", text)
+    text = AUTH_DETAILS_ID_RE.sub(rf"\1{REDACTED_AUTH_DETAILS_ID}", text)
+    # 4. Pseudonymize IAM unique role IDs (AROA...) deterministically.
+    text = ROLE_ID_RE.sub(lambda m: pseudonymize_value(m.group(0), salt, prefix="roleid"), text)
+    # 5. Pseudonymize ARNs (account ID + assumed-role session suffix).
     text = ARN_RE.sub(lambda m: _scrub_arn(m, salt), text)
-    # 4. Pseudonymize UUIDs (pod UIDs, etc.) deterministically before standalone 12-digit scan.
-    if lower_key in POD_UID_KEYS or UUID_RE.search(text):
-        text = UUID_RE.sub(lambda m: pseudonymize_value(m.group(0).lower(), salt, prefix="pod"), text)
-    # 5. Pseudonymize VPC endpoint IDs consistently so joins still work.
-    text = VPCE_ID_RE.sub(lambda m: pseudonymize_value(m.group(0), salt, prefix="vpce"), text)
-    # 6. Pseudonymize session identifiers for known keys.
+    # 6. Pseudonymize session identifiers before UUID replacement so raw session names match ARN suffixes.
     if lower_key in SESSION_ID_KEYS and not text.startswith(("sess-", "REDACTED_")):
         if ":" in text:
             left, right = text.split(":", 1)
-            text = f"{left}:{pseudonymize_value(right, salt, prefix='sess')}"
-        else:
+            if not right.startswith(("sess-", "REDACTED_")):
+                right = pseudonymize_value(right, salt, prefix="sess")
+            text = f"{left}:{right}"
+        elif not text.startswith("roleid-"):
             text = pseudonymize_value(text, salt, prefix="sess")
-    # 7. Strip standalone 12-digit AWS account IDs.
+    # 7. Pseudonymize KMS key ARNs and inline pod_uid references before generic UUID replacement.
+    text = KMS_KEY_UUID_RE.sub(
+        lambda m: f"{m.group(1)}{pseudonymize_value(m.group(2).lower(), salt, prefix='kms')}",
+        text,
+    )
+    text = POD_UID_INLINE_RE.sub(
+        lambda m: f"{m.group(1)}{pseudonymize_value(m.group(2).lower(), salt, prefix='pod')}",
+        text,
+    )
+    # 8. Pseudonymize remaining UUIDs with field-appropriate prefixes before standalone 12-digit scan.
+    if UUID_RE.search(text):
+        uuid_prefix = _uuid_prefix_for_key(key_name, parent_key)
+        text = UUID_RE.sub(
+            lambda m: pseudonymize_value(m.group(0).lower(), salt, prefix=uuid_prefix),
+            text,
+        )
+    # 9. Pseudonymize VPC endpoint IDs consistently so joins still work.
+    text = VPCE_ID_RE.sub(lambda m: pseudonymize_value(m.group(0), salt, prefix="vpce"), text)
+    # 10. Strip standalone 12-digit AWS account IDs.
     def _replace_acct(match: re.Match[str]) -> str:
         start = match.start()
-        if start >= 4 and text[start - 4 : start] in {"inc-", "pod-"}:
-            return match.group(0)
-        if start >= 5 and text[start - 5 : start] in {"acct-", "sess-", "vpce-"}:
-            return match.group(0)
+        for prefix in PSEUDO_PREFIXES:
+            if start >= len(prefix) and text[start - len(prefix) : start] == prefix:
+                return match.group(0)
         return REDACTED_ACCOUNT
 
     text = STANDALONE_12_DIGIT_RE.sub(_replace_acct, text)
-    # 8. Strip all non-private public IPv4 addresses while preserving RFC1918 lab CIDRs.
+    # 11. Strip all non-private public IPv4 addresses while preserving RFC1918 lab CIDRs.
     def _replace_ip(match: re.Match[str]) -> str:
         candidate = match.group(1)
         try:
@@ -172,26 +245,45 @@ def _scrub_string(value: str, salt: str, *, key_name: str | None = None) -> str:
     return text
 
 
-def scrub_payload(payload: Any, *, salt: str, _key_name: str | None = None) -> Any:
+def scrub_payload(
+    payload: Any,
+    *,
+    salt: str,
+    _key_name: str | None = None,
+    _parent_key: str | None = None,
+) -> Any:
     """Recursively pseudonymize correlatable IDs and hard-strip sensitive values."""
     if isinstance(payload, str):
-        return _scrub_string(payload, salt, key_name=_key_name)
+        return _scrub_string(payload, salt, key_name=_key_name, parent_key=_parent_key)
     if isinstance(payload, Mapping):
+        tag_key = payload.get("key") if isinstance(payload.get("key"), str) else None
+        is_pod_uid_tag = tag_key is not None and tag_key.lower() in POD_UID_KEYS
         out: dict[str, Any] = {}
         for k, v in payload.items():
             key_str = str(k)
-            if key_str in POD_UID_KEYS and isinstance(v, str) and v.strip():
+            is_pod_uid_field = (
+                key_str.lower() in POD_UID_KEYS
+                or (key_str.lower() == "uid" and (_key_name or "").lower() in POD_UID_PARENT_KEYS)
+                or (is_pod_uid_tag and key_str.lower() == "value")
+            )
+            if is_pod_uid_field and isinstance(v, str) and v.strip():
                 if v.startswith("pod-"):
                     out[key_str] = v
                 else:
                     out[key_str] = pseudonymize_value(v.strip().lower(), salt, prefix="pod")
             else:
-                out[key_str] = scrub_payload(v, salt=salt, _key_name=key_str)
+                out[key_str] = scrub_payload(v, salt=salt, _key_name=key_str, _parent_key=_key_name)
         return out
     if isinstance(payload, list):
-        return [scrub_payload(item, salt=salt, _key_name=_key_name) for item in payload]
+        return [
+            scrub_payload(item, salt=salt, _key_name=_key_name, _parent_key=_parent_key)
+            for item in payload
+        ]
     if isinstance(payload, tuple):
-        return [scrub_payload(item, salt=salt, _key_name=_key_name) for item in payload]
+        return [
+            scrub_payload(item, salt=salt, _key_name=_key_name, _parent_key=_parent_key)
+            for item in payload
+        ]
     return payload
 
 
@@ -221,12 +313,19 @@ def _scan_for_leaks(payload: Any, findings: dict[str, int], *, key_name: str | N
         findings["aws_access_key_id"] = findings.get("aws_access_key_id", 0) + len(
             ACCESS_KEY_RE.findall(payload)
         )
+    if ROLE_ID_RE.search(payload):
+        findings["iam_role_id"] = findings.get("iam_role_id", 0) + len(
+            ROLE_ID_RE.findall(payload)
+        )
+    auth_hits = len(AUTH_DETAILS_URL_RE.findall(payload)) + len(AUTH_DETAILS_ID_RE.findall(payload))
+    if auth_hits:
+        findings["auth_details_id"] = findings.get("auth_details_id", 0) + auth_hits
     if JWT_RE.search(payload):
         findings["jwt_token"] = findings.get("jwt_token", 0) + len(JWT_RE.findall(payload))
 
     masked = _strip_allowed_numeric_spans(payload)
     # Remove already-pseudonymized prefixes before checking standalone 12 digits.
-    masked = re.sub(r"\b(?:pod|acct|sess|vpce)-[0-9a-f]{12}\b", "PSEUDO_MASKED", masked)
+    masked = PSEUDO_TOKEN_RE.sub("PSEUDO_MASKED", masked)
     masked = ARN_RE.sub("ARN_MASKED", masked)
     acct_hits = STANDALONE_12_DIGIT_RE.findall(masked)
     if acct_hits:

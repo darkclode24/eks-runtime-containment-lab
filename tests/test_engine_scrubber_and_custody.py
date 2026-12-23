@@ -31,6 +31,19 @@ RAW_SAMPLE_DIR = REPO_ROOT / "tests" / "fixtures" / "synthetic" / "raw_sample"
         ({"arn": "arn:aws:iam::123456789012:role/lab-victim-app"}, "aws_account_id_in_arn"),
         ({"key": "AKIA000000000000TEST"}, "aws_access_key_id"),
         ({"key": "ASIA000000000000TEST"}, "aws_access_key_id"),
+        ({"principalId": "AROA000000000000TEST1"}, "iam_role_id"),
+        (
+            {
+                "errorMessage": "See https://ap-southeast-3.console.aws.amazon.com/iam/home#/authorization-details/abc123def456ghi789jkl0123"
+            },
+            "auth_details_id",
+        ),
+        (
+            {
+                "errorMessage": "Call GetRequestAuthorizationDetails with authorization id: abc123def456ghi789jkl0123"
+            },
+            "auth_details_id",
+        ),
         (
             {"token_text": "eyJhbGciOiJub25lIn0.eyJzdWIiOiJzeW50aGV0aWMtdGVzdCJ9.sig0"},
             "jwt_token",
@@ -133,3 +146,66 @@ def test_scrub_directory_emits_custody_receipt_and_preserves_joins(tmp_path: Pat
     assert len(pod_uids) == 1
     assert next(iter(pod_uids)).startswith("pod-")
     assert len({e["incident_id"] for e in correlated}) == 1
+
+
+def test_uuid_prefixes_role_id_and_auth_details_redaction() -> None:
+    pod_uuid = "11111111-2222-3333-4444-555555555555"
+    evt_uuid = "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+    req_uuid = "99999999-8888-7777-6666-555555555555"
+    kms_uuid = "12345678-1234-1234-1234-1234567890ab"
+    meta_uuid = "abcdefab-1234-5678-90ab-abcdefabcdef"
+    raw = {
+        "eventID": evt_uuid,
+        "sharedEventID": evt_uuid,
+        "requestID": req_uuid,
+        "kubernetes_pod_uid": pod_uuid,
+        "requestParameters": {
+            "roleSessionName": f"eks-eks-runtim-victim-app-{pod_uuid}",
+            "tags": [{"key": "kubernetes-pod-uid", "value": pod_uuid}],
+        },
+        "responseElements": {
+            "assumedRoleUser": {
+                "arn": f"arn:aws:sts::123456789012:assumed-role/lab-victim-app/eks-eks-runtim-victim-app-{pod_uuid}",
+                "assumedRoleId": f"AROA000000000000TEST1:eks-eks-runtim-victim-app-{pod_uuid}",
+            }
+        },
+        "userIdentity": {
+            "principalId": f"AROA000000000000TEST1:eks-eks-runtim-victim-app-{pod_uuid}",
+            "sessionContext": {"sessionIssuer": {"principalId": "AROA000000000000TEST1"}},
+        },
+        "errorMessage": (
+            f"denied on arn:aws:kms:ap-southeast-3:123456789012:key/{kms_uuid}. "
+            "Go to https://ap-southeast-3.console.aws.amazon.com/iam/home?region=ap-southeast-3#"
+            "/authorization-details/abc123def456ghi789jkl0123 "
+            "or call GetRequestAuthorizationDetails with authorization id: abc123def456ghi789jkl0123"
+        ),
+        "involvedObject": {"uid": pod_uuid},
+        "metadata": {"uid": meta_uuid},
+        "pod": {"uid": pod_uuid},
+        "message": f"Parallel pod deletion for pod_uid={pod_uuid}.",
+    }
+
+    scrubbed = scrub_payload(raw, salt="prefix-test-salt")
+    assert_no_secrets(scrubbed)
+    assert scrubbed["eventID"].startswith("evt-")
+    assert scrubbed["sharedEventID"] == scrubbed["eventID"]
+    assert scrubbed["requestID"].startswith("req-")
+    assert scrubbed["kubernetes_pod_uid"].startswith("pod-")
+    assert scrubbed["requestParameters"]["tags"][0]["value"] == scrubbed["kubernetes_pod_uid"]
+    assert scrubbed["involvedObject"]["uid"] == scrubbed["kubernetes_pod_uid"]
+    assert scrubbed["pod"]["uid"] == scrubbed["kubernetes_pod_uid"]
+    assert f"pod_uid={scrubbed['kubernetes_pod_uid']}" in scrubbed["message"]
+    assert scrubbed["metadata"]["uid"].startswith("id-")
+    assert ":key/kms-" in scrubbed["errorMessage"]
+    assert "authorization-details/REDACTED_AUTH_DETAILS_ID" in scrubbed["errorMessage"]
+    assert "authorization id: REDACTED_AUTH_DETAILS_ID" in scrubbed["errorMessage"]
+    assert "AROA" not in json.dumps(scrubbed)
+    assert "abc123def456ghi789jkl0123" not in json.dumps(scrubbed)
+
+    sess_name = scrubbed["requestParameters"]["roleSessionName"]
+    assert sess_name.startswith("sess-")
+    assert scrubbed["responseElements"]["assumedRoleUser"]["arn"].endswith(f"/{sess_name}")
+    role_id = scrubbed["userIdentity"]["sessionContext"]["sessionIssuer"]["principalId"]
+    assert role_id.startswith("roleid-")
+    assert scrubbed["userIdentity"]["principalId"] == f"{role_id}:{sess_name}"
+    assert scrubbed["responseElements"]["assumedRoleUser"]["assumedRoleId"] == f"{role_id}:{sess_name}"

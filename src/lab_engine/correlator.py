@@ -317,6 +317,35 @@ def _extract_k8s_fields(raw: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def _extract_cloudtrail_pod_name(raw: Mapping[str, Any]) -> str:
+    direct = raw.get("pod_name")
+    if isinstance(direct, str) and direct.strip():
+        return direct.strip()
+    req = raw.get("requestParameters")
+    if isinstance(req, Mapping):
+        req_tags = req.get("tags")
+        if isinstance(req_tags, list):
+            for entry in req_tags:
+                if not isinstance(entry, Mapping):
+                    continue
+                if entry.get("key") in ("kubernetes-pod-name", "kubernetes_pod_name"):
+                    val = entry.get("value")
+                    if isinstance(val, str) and val.strip():
+                        return val.strip()
+        elif isinstance(req_tags, Mapping):
+            for tag_key in ("kubernetes-pod-name", "kubernetes_pod_name"):
+                val = req_tags.get(tag_key)
+                if isinstance(val, str) and val.strip():
+                    return val.strip()
+    tags = raw.get("tags")
+    if isinstance(tags, Mapping):
+        for tag_key in ("kubernetes-pod-name", "kubernetes_pod_name"):
+            val = tags.get(tag_key)
+            if isinstance(val, str) and val.strip():
+                return val.strip()
+    return ""
+
+
 def _extract_cloudtrail_fields(raw: Mapping[str, Any], default_source: str | None = None) -> dict[str, Any]:
     event_source = str(raw.get("eventSource") or "").strip()
     event_name = str(raw.get("eventName") or "").strip()
@@ -376,6 +405,7 @@ def _extract_cloudtrail_fields(raw: Mapping[str, Any], default_source: str | Non
         "event_source": event_source,
         "event_name": event_name,
         "pod_uid": pod_uid,
+        "pod_name": _extract_cloudtrail_pod_name(raw),
         "role_arn": role_arn,
         "source_ip": raw.get("sourceIPAddress"),
         "vpc_endpoint_id": vpc_endpoint_id,
@@ -475,6 +505,11 @@ def correlate_events(
         pod_uid = item["pod_uid"]
         pod_namespace.setdefault(pod_uid, item["namespace"])
         if item["pod_name"] != "unknown-pod":
+            pod_name_map.setdefault(pod_uid, item["pod_name"])
+
+    for item in parsed_ct:
+        pod_uid = item["pod_uid"]
+        if item["pod_name"]:
             pod_name_map.setdefault(pod_uid, item["pod_name"])
 
     def resolve_incident_for_pod(

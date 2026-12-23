@@ -23,12 +23,12 @@ The live bundle in [`evidence/live-run-01/`](evidence/live-run-01/) comes from A
 
 | Scenario | Test action | Verified live AWS result (`ap-southeast-3`) |
 | --- | --- | --- |
-| 1. Container escape | Open `/etc/shadow` from inside a pod | Tetragon BPF LSM blocks the syscall and sends `SIGKILL` (exit code `137`). The watcher emits a Kubernetes Warning Event identifying a kernel kill, not an OOMKill. |
-| 2. Credential pivot | Read the EKS Pod Identity token from `/bin/sh` and call S3 | The watcher deletes the pod and invokes the Lambda revoker. The compromised pod gets its first S3 HTTP `403` in `7,199 ms`. A healthy sibling pod on the same IAM role gets HTTP `200` `102 ms` later. |
+| 1. Container escape | Open `/etc/shadow` from inside a pod running as `uid: 0` | Tetragon BPF LSM blocks the syscall and sends `SIGKILL` (exit code `137`). The watcher emits a Kubernetes Warning Event identifying a kernel kill, not an OOMKill. |
+| 2. Credential pivot | Read the EKS Pod Identity token from `/bin/sh` and call S3 | The watcher deletes the pod and invokes the Lambda revoker. From Tetragon `t0` (`20:47:09.164Z`), `kms:Decrypt` returns HTTP `403` in `6,836 ms` and `s3:GetObject` returns HTTP `403` in `7,199 ms`. A healthy sibling pod on the same IAM role gets HTTP `200` `102 ms` after the compromised pod's S3 `403`. |
 | 3. Off-VPC credential replay | Call S3 from outside the lab VPC using stolen STS keys | The S3 Gateway Endpoint bucket policy (`aws:SourceVpce`) returns HTTP `403` in `0 ms`. |
 | 4. In-process RCE bypass | Read STS credentials inside Python without spawning a shell | Bypasses the shell-filtered Tetragon policy (known limit). Off-VPC S3 replay still fails with HTTP `403` in `0 ms`, and CloudTrail records the call. |
 
-CloudTrail delivery lag across the live run was `172.3 s` to `300.9 s`. Log file validation passed with `1/1 digest files valid` and `16/16 log files valid` ([`custody-receipt.json`](evidence/live-run-01/custody-receipt.json)).
+CloudTrail delivery lag across all 18 CloudTrail events in `correlated.jsonl` was `102.0 s` to `300.9 s` (`164.0 s` to `300.9 s` across the scenario entries in `expected-benchmarks.json`). Log file validation passed with `1/1 digest files valid` and `16/16 log files valid` ([`custody-receipt.json`](evidence/live-run-01/custody-receipt.json)).
 
 ## Components
 

@@ -41,7 +41,7 @@
   "scenarios": {
     "identity_bootstrap": {
       "cloudtrail_lag_ms": 164000,
-      "compromised_pod_uid": "pod-8aa93e7686b6",
+      "compromised_pod_uid": "pod-0f12c3dd50b9",
       "data_origin": "live_aws",
       "iam_revocation_time": null,
       "iam_time_to_first_403_ms": null,
@@ -52,7 +52,7 @@
         "compromised_first_403_time": null,
         "proven": false,
         "sibling_http_statuses_after_403": [],
-        "sibling_pod_uid": "pod-4c0d4da5f399",
+        "sibling_pod_uid": "pod-c2226d4d49c7",
         "sibling_post_403_success_time": null,
         "sibling_success_after_compromised_403": false
       },
@@ -62,7 +62,7 @@
     },
     "scenario3_source_vpce_replay": {
       "cloudtrail_lag_ms": 198889,
-      "compromised_pod_uid": "pod-4b9a414efdbe",
+      "compromised_pod_uid": "pod-02cf856f6ff1",
       "data_origin": "live_aws",
       "iam_revocation_time": null,
       "iam_time_to_first_403_ms": 0,
@@ -83,7 +83,7 @@
     },
     "scenario3_source_vpce_replay_before_fix": {
       "cloudtrail_lag_ms": 214666,
-      "compromised_pod_uid": "pod-4b9a414efdbe",
+      "compromised_pod_uid": "pod-02cf856f6ff1",
       "data_origin": "live_aws",
       "iam_revocation_time": null,
       "iam_time_to_first_403_ms": null,
@@ -104,7 +104,7 @@
     },
     "scenario4_in_process_rce_bypass": {
       "cloudtrail_lag_ms": 172317,
-      "compromised_pod_uid": "pod-4b9a414efdbe",
+      "compromised_pod_uid": "pod-02cf856f6ff1",
       "data_origin": "live_aws",
       "iam_revocation_time": null,
       "iam_time_to_first_403_ms": 0,
@@ -125,7 +125,7 @@
     },
     "tier1_container_escape": {
       "cloudtrail_lag_ms": null,
-      "compromised_pod_uid": "pod-abc0de8f09f0",
+      "compromised_pod_uid": "pod-432704604d46",
       "data_origin": "live_aws",
       "iam_revocation_time": null,
       "iam_time_to_first_403_ms": null,
@@ -146,7 +146,7 @@
     },
     "tier2_credential_pivot": {
       "cloudtrail_lag_ms": 300880,
-      "compromised_pod_uid": "pod-8aa93e7686b6",
+      "compromised_pod_uid": "pod-0f12c3dd50b9",
       "data_origin": "live_aws",
       "iam_revocation_time": null,
       "iam_time_to_first_403_ms": null,
@@ -159,7 +159,7 @@
         "sibling_http_statuses_after_403": [
           200
         ],
-        "sibling_pod_uid": "pod-4c0d4da5f399",
+        "sibling_pod_uid": "pod-c2226d4d49c7",
         "sibling_post_403_success_time": "2026-12-22T20:47:16.465Z",
         "sibling_success_after_compromised_403": true
       },
@@ -169,7 +169,7 @@
     },
     "tier2_credential_pivot_before_fix": {
       "cloudtrail_lag_ms": null,
-      "compromised_pod_uid": "pod-abc0de8f09f0",
+      "compromised_pod_uid": "pod-432704604d46",
       "data_origin": "live_aws",
       "iam_revocation_time": null,
       "iam_time_to_first_403_ms": null,

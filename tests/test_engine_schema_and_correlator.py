@@ -175,3 +175,42 @@ def test_correlate_directory_reads_synthetic_bundle() -> None:
     events = correlate_directory(SYNTHETIC_BUNDLE)
     assert len(events) >= 12
     assert all(e["metadata"]["data_origin"] == "synthetic" for e in events)
+
+
+def test_correlator_backfills_pod_name_from_assumerole_tags() -> None:
+    events = correlate_events(
+        data_origin="live_aws",
+        cloudtrail_mgmt_events=[
+            {
+                "data_origin": "live_aws",
+                "eventTime": "2026-12-22T20:47:16Z",
+                "eventSource": "sts.amazonaws.com",
+                "eventName": "AssumeRole",
+                "eventID": "evt-1",
+                "kubernetes_pod_uid": "pod-sibling1234",
+                "requestParameters": {
+                    "tags": [
+                        {"key": "kubernetes-pod-name", "value": "victim-app-55d9d77d48-tdh4n"},
+                        {"key": "kubernetes-pod-uid", "value": "pod-sibling1234"},
+                    ]
+                },
+                "role_kind": "sibling",
+                "scenario": "identity_bootstrap",
+            }
+        ],
+        cloudtrail_s3_events=[
+            {
+                "data_origin": "live_aws",
+                "eventTime": "2026-12-22T20:47:16.465Z",
+                "eventSource": "s3.amazonaws.com",
+                "eventName": "GetObject",
+                "eventID": "evt-2",
+                "kubernetes_pod_uid": "pod-sibling1234",
+                "requestParameters": {"bucketName": "lab-bait", "key": "bait/canary.txt"},
+                "role_kind": "sibling",
+                "scenario": "tier2_credential_pivot",
+            }
+        ],
+    )
+    assert len(events) == 2
+    assert all(e["actor"]["pod_name"] == "victim-app-55d9d77d48-tdh4n" for e in events)
