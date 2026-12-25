@@ -30,6 +30,7 @@ Raw captures and full `aws cloudtrail validate-logs` output stay in `raw-evidenc
 - **Null `incident_id` in `expected-benchmarks.json`.** `compute_bundle_benchmarks` computes metrics per `scenario` rather than per `incident_id`, so `incident_id` is `null` in every scenario object. In `correlated.jsonl`, Kubernetes Warning Events carry the watcher's `lab.eks/incident-id` annotation, while Tetragon events generate an `incident_id` hash from pod UID, policy name, and detection timestamp.
 - **Repeated Warning Events on `gxz72`.** `k8s_events.jsonl` holds 4 repeated pairs of Tier 1 and Tier 2 Warning Events for `victim-app-55d9d77d48-gxz72` at `20:44:40`, `20:44:56`, `20:45:19`, and `20:45:53` UTC. Those came from watcher backoff replay after the earlier detection on that pod.
 - **Lab pod user.** The vulnerable `victim-app` container runs as `uid: 0` in this run.
+- **Offline verification.** The AWS Free Plan account used for this capture locks on `2027-01-05`, so the bundle is preserved here for offline verification.
 
 ## Scrubbing and chain of custody
 
